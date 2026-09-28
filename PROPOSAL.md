@@ -8,7 +8,7 @@ Our project is a movie discovery and tracking web application powered by the TMD
 ### API
 Our application will use The Movie Database (TMDB) API.
 
-Base API URL: `[https://api.themoviedb.org/3](https://api.themoviedb.org/3)`
+Base API URL: `[https://api.themoviedb.org/3]`
 
 ### Planned Endpoints
 
@@ -115,9 +115,30 @@ This member will own the personal rating and review feature. Their slice will in
 
 ## 5. Wireframes
 
-The following wireframes will be added to the repository:
+The following wireframes illustrate the planned layout and structure of the application.
 
-- Desktop movie browsing page
-- Mobile / narrow movie browsing page
-- Movie detail page
-- Saved-movies / watchlist page
+These wireframes are intentionally low-fidelity and shown in grayscale to focus on page structure, content placement, and navigation. The final static prototype and later milestones will use a more developed movie-themed visual design with colour, typography, and refined styling.
+
+### Desktop Movie Browse Page
+
+![Desktop Browse Wireframe](wireframes/browse-desktop.png)
+
+This wireframe shows the main desktop browsing experience, including navigation, a search bar, genre filters, sorting controls, and a grid of movie cards.
+
+### Mobile / Narrow Movie Browse Page
+
+![Mobile Browse Wireframe](wireframes/browse-mobile.png)
+
+This wireframe shows how the movie browsing interface will adapt to smaller screens, including stacked controls and a narrower movie-card layout.
+
+### Movie Detail Page
+
+![Movie Detail Wireframe](wireframes/movie-detail.png)
+
+This wireframe shows the detailed view for an individual movie, including the poster, title, release information, genres, runtime, TMDB rating, overview, watchlist control, and rating/review section.
+
+### Saved Movies / Watchlist Page
+
+![Watchlist Wireframe](wireframes/watchlist.png)
+
+This wireframe shows the user's saved movie collection, including saved movie cards, category filters, remove controls, and an empty-state concept.
