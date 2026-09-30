@@ -8,7 +8,7 @@ Our project is a movie discovery and tracking web application powered by the TMD
 ### API
 Our application will use The Movie Database (TMDB) API.
 
-Base API URL: `[https://api.themoviedb.org/3]`
+Base API URL: `https://api.themoviedb.org/3`
 
 ### Planned Endpoints
 
@@ -89,27 +89,27 @@ As a group, we will implement the required baseline functionality for the projec
 - Deployment to a public URL
 
 ### Member 1 – Movie Search and Results
-Owner: [David Zajac]
+Owner: David Zajac
 
 This member will own the movie search feature. Their slice will include the search input, search state, TMDB movie search requests, displaying matching results, and handling no-results or empty states.
 
 ### Member 2 – Movie Detail View
-Owner: [Mariyam Sohail]
+Owner: Mariyam Sohail
 
 This member will own the movie detail experience. Their slice will include the routed detail page, retrieving the selected movie by ID, and displaying information such as the poster, title, overview, release date, genres, runtime, and TMDB rating.
 
 ### Member 3 – Watchlist / Saved Movies
-Owner: [Krisha Kandoi]
+Owner: Krisha Kandoi
 
 This member will own the saved-movie feature. Their slice will allow users to add and remove movies from a watchlist or favourites list and persist that state using `localStorage`. It will also include a dedicated view or route for saved movies.
 
 ### Member 4 – Filtering and Sorting
-Owner: [Tobenna Nnaobi]
+Owner: Tobenna Nnaobi
 
 This member will own the filtering and sorting experience. Their slice will allow users to refine movie results by criteria such as genre and sort them by options such as popularity, release date, or rating.
 
 ### Member 5 – Personal Rating / Review Form
-Owner: [Swhaib S]
+Owner: Swhaib S
 
 This member will own the personal rating and review feature. Their slice will include a controlled form that allows users to rate a movie and optionally leave a short review or note, with the submitted data persisted locally.
 
@@ -117,7 +117,9 @@ This member will own the personal rating and review feature. Their slice will in
 
 The following wireframes illustrate the planned layout and structure of the application.
 
-These wireframes are intentionally low-fidelity and shown in grayscale to focus on page structure, content placement, and navigation. The final static prototype and later milestones will use a more developed movie-themed visual design with colour, typography, and refined styling.
+These wireframes are intentionally low-fidelity and shown in grayscale to focus on page structure, content placement, and navigation. The static prototype uses a simple dark movie-themed visual style, while later milestones may further develop the colour palette, typography, and overall styling.
+
+The Milestone 1 static prototype includes a movie browse page, movie detail page, and saved-movies/watchlist page.
 
 ### Desktop Movie Browse Page
 
