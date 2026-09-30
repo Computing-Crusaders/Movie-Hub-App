@@ -89,27 +89,27 @@ As a group, we will implement the required baseline functionality for the projec
 - Deployment to a public URL
 
 ### Member 1 – Movie Search and Results
-Owner: [Name]
+Owner: [David Zajac]
 
 This member will own the movie search feature. Their slice will include the search input, search state, TMDB movie search requests, displaying matching results, and handling no-results or empty states.
 
 ### Member 2 – Movie Detail View
-Owner: [Name]
+Owner: [Mariyam Sohail]
 
 This member will own the movie detail experience. Their slice will include the routed detail page, retrieving the selected movie by ID, and displaying information such as the poster, title, overview, release date, genres, runtime, and TMDB rating.
 
 ### Member 3 – Watchlist / Saved Movies
-Owner: [Name]
+Owner: [Krisha Kandoi]
 
 This member will own the saved-movie feature. Their slice will allow users to add and remove movies from a watchlist or favourites list and persist that state using `localStorage`. It will also include a dedicated view or route for saved movies.
 
 ### Member 4 – Filtering and Sorting
-Owner: [Name]
+Owner: [Tobenna Nnaobi]
 
 This member will own the filtering and sorting experience. Their slice will allow users to refine movie results by criteria such as genre and sort them by options such as popularity, release date, or rating.
 
 ### Member 5 – Personal Rating / Review Form
-Owner: [Name]
+Owner: [Swhaib S]
 
 This member will own the personal rating and review feature. Their slice will include a controlled form that allows users to rate a movie and optionally leave a short review or note, with the submitted data persisted locally.
 
