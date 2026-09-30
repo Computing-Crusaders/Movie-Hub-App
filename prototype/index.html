@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Browser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="brand">MovieHub</a>
+
+    <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Browse</a></li>
+        <li><a href="watchlist.html">Watchlist</a></li>
+    </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Discover Your Next Movie</h1>
+      <p>Search, explore, and keep track of movies you want to watch.</p>
+    </section>
+
+    <section class="controls" aria-labelledby="browse-controls-heading">
+      <h2 id="browse-controls-heading" class="visually-hidden">
+        Movie browsing controls
+      </h2>
+
+      <div class="search-group">
+        <label for="movie-search">Search movies</label>
+        <input
+          type="search"
+          id="movie-search"
+          name="movie-search"
+          placeholder="Search by title..."
+        >
+      </div>
+
+      <fieldset class="genre-filter">
+        <legend>Genres</legend>
+
+        <button type="button">Action</button>
+        <button type="button">Comedy</button>
+        <button type="button">Drama</button>
+        <button type="button">Horror</button>
+        <button type="button">Science Fiction</button>
+      </fieldset>
+
+      <div class="sort-group">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option>Popularity</option>
+          <option>Rating</option>
+          <option>Release Date</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="movie-section" aria-labelledby="popular-heading">
+      <h2 id="popular-heading">Popular Movies</h2>
+
+    <div class="movie-grid">
+
+        <article class="movie-card">
+            <img
+                src="images/dark-knight.jpg"
+                alt="Poster for The Dark Knight"
+            >
+
+            <div class="movie-card-content">
+                <h3>
+                    <a href="detail.html">The Dark Knight</a>
+                </h3>
+
+                <p>2008</p>
+                <p>TMDB Rating: 9.0/10</p>
+
+                <button
+                    type="button"
+                    aria-label="Add The Dark Knight to watchlist"
+                >
+                    Add to Watchlist
+                </button>
+            </div>
+        </article>
+
+        <article class="movie-card">
+            <img
+                src="images/interstellar.jpg"
+                alt="Poster for Interstellar"
+            >
+
+            <div class="movie-card-content">
+                <h3>Interstellar</h3>
+
+                <p>2014</p>
+                <p>TMDB Rating: 8.7/10</p>
+
+                <button
+                    type="button"
+                    aria-label="Add Interstellar to watchlist"
+                >
+                    Add to Watchlist
+                </button>
+            </div>
+        </article>
+
+        <article class="movie-card">
+            <img
+                src="images/oppenheimer.jpg"
+                alt="Poster for Oppenheimer"
+            >
+
+            <div class="movie-card-content">
+                <h3>Oppenheimer</h3>
+
+                <p>2023</p>
+                <p>TMDB Rating: 8.1/10</p>
+
+                <button
+                    type="button"
+                    aria-label="Add Oppenheimer to watchlist"
+                >
+                    Add to Watchlist
+                </button>
+            </div>
+        </article>
+
+        <article class="movie-card">
+            <img
+                src="images/dune-part-two.jpg"
+                alt="Poster for Dune: Part Two"
+            >
+
+            <div class="movie-card-content">
+                <h3>Dune: Part Two</h3>
+
+                <p>2024</p>
+                <p>TMDB Rating: 8.2/10</p>
+
+                <button
+                    type="button"
+                    aria-label="Add Dune: Part Two to watchlist"
+                >
+                    Add to Watchlist
+                </button>
+            </div>
+        </article>
+
+    </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Movie data provided by TMDB.</p>
+  </footer>
+</body>
+</html>
