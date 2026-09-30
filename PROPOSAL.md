@@ -99,7 +99,7 @@ Owner: [Name]
 This member will own the movie detail experience. Their slice will include the routed detail page, retrieving the selected movie by ID, and displaying information such as the poster, title, overview, release date, genres, runtime, and TMDB rating.
 
 ### Member 3 – Watchlist / Saved Movies
-Owner: [Name]
+Owner: Krisha Kandoi
 
 This member will own the saved-movie feature. Their slice will allow users to add and remove movies from a watchlist or favourites list and persist that state using `localStorage`. It will also include a dedicated view or route for saved movies.
 
