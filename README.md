@@ -13,10 +13,10 @@
 ### **Description**
 
 ### **Project Contributor(s)**
+- **Mariyam Sohail**
 - **David Zajac**
 - **Tobenna Nnaobi**
 - **Swhaib Sudaad**
-- **Mariyam Sohail**
 - **Krisha Kandoi**
 
 ## **Getting Started**
@@ -30,11 +30,10 @@
 
 
 ## **Author(s)**
-- **Tobenna Nnaobi**
+- **Mariyam Sohail**
 - **David Zajac**
 - **Tobenna Nnaobi**
 - **Swhaib Sudaad**
-- **Mariyam Sohail**
 - **Krisha Kandoi**
 
 **Copyright &copy; 2026. All Rights Reserved.**
