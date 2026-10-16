@@ -47,6 +47,11 @@ a {
   text-decoration: none;
 }
 
+  .nav-links a[aria-current="page"] {
+  text-decoration: underline;
+  }
+
+
 main {
   max-width: 1200px;
   margin: 0 auto;
