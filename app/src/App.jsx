@@ -1,5 +1,5 @@
-
 import { useState } from 'react'
+import Navbar from './components/Navbar'
 import Watchlist from './components/Watchlist'
 import './App.css'
 
@@ -31,7 +31,9 @@ function App() {
   }
 
   return (
+
     <div>
+      <Navbar />
       <h1>MovieHub</h1>
 
       <h2>Available Movies</h2>
