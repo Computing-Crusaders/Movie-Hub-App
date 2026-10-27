@@ -219,3 +219,17 @@
   color: inherit;
 }
 
+.movie-card-title {
+  all: unset;
+  cursor: pointer;
+}
+
+.movie-card-title:hover,
+.movie-card-title:focus-visible {
+  text-decoration: underline;
+}
+
+.movie-card-title:focus-visible {
+  outline: 3px solid #f5c542;
+  outline-offset: 3px;
+}
