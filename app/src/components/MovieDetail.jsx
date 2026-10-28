@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+import ReviewForm from "./ReviewForm";
 
 const PREVIEW_LENGTH = 150;
 
@@ -68,6 +68,11 @@ function MovieDetail({ movie, onBack, onAdd, onRemove, isSaved }) {
               {showFullOverview ? "Show less" : "Read more"}
             </button>
           )}
+
+          <ReviewForm
+            key={movie.id}
+            movieId={movie.id}
+          />
         </div>
       </section>
     </>
