@@ -1,10 +1,6 @@
-import { useState } from 'react'
-
-function SearchBar() {
-  const [searchQuery, setSearchQuery] = useState('')
-
+function SearchBar({ searchQuery, onSearchChange }) {
   function handleSearchChange(event) {
-    setSearchQuery(event.target.value)
+    onSearchChange(event.target.value)
   }
 
   return (
@@ -18,12 +14,6 @@ function SearchBar() {
         onChange={handleSearchChange}
         placeholder="Search by movie title"
       />
-
-      {searchQuery && (
-        <p className="search-status">
-          Searching for: {searchQuery}
-        </p>
-      )}
     </section>
   )
 }

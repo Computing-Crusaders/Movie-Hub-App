@@ -10,8 +10,14 @@ import './App.css'
 function App() {
   const [savedMovies, setSavedMovies] = useState([])
   const [selectedMovieId, setSelectedMovieId] = useState(null)
+  const [searchQuery, setSearchQuery] = useState('')
 
   const selectedMovie = movies.find((movie) => movie.id === selectedMovieId)
+
+  const trimmedQuery = searchQuery.trim()
+  const filteredMovies = movies.filter((movie) =>
+    movie.title.toLowerCase().includes(trimmedQuery.toLowerCase())
+  )
 
   function addMovie(movie) {
     setSavedMovies((current) =>
@@ -45,17 +51,36 @@ function App() {
           <>
             <h1>MovieHub</h1>
 
-            <SearchBar />
+            <SearchBar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+            />
 
             <section className="movie-section">
-              <h2>Popular Movies</h2>
+              <h2>{trimmedQuery ? 'Search Results' : 'Popular Movies'}</h2>
 
-              <MovieGrid
-                movies={movies}
-                onSelect={setSelectedMovieId}
-                isSaved={isSaved}
-                onAddToWatchlist={addMovie}
-              />
+              <p className="search-status" aria-live="polite">
+                {trimmedQuery &&
+                  `${filteredMovies.length} ${
+                    filteredMovies.length === 1 ? 'movie' : 'movies'
+                  } found for "${trimmedQuery}"`}
+              </p>
+
+              {filteredMovies.length === 0 ? (
+                <div className="empty-state">
+                  <p>No movies match "{trimmedQuery}".</p>
+                  <button type="button" onClick={() => setSearchQuery('')}>
+                    Clear search
+                  </button>
+                </div>
+              ) : (
+                <MovieGrid
+                  movies={filteredMovies}
+                  onSelect={setSelectedMovieId}
+                  isSaved={isSaved}
+                  onAddToWatchlist={addMovie}
+                />
+              )}
             </section>
 
             <Watchlist
