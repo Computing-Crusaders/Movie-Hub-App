@@ -1,0 +1,73 @@
+[
+    {
+        "Title": "The Dark Knight", 
+        "Genre": "", 
+        "Release Date": "07/18/2008", 
+        "Description": "", 
+        "Actors": []
+    },
+
+    {
+        "Title": "Interstellar", 
+        "Genre": "", 
+        "Release Date": "11/07/2014", 
+        "Description": "", 
+        "Actors": []
+    },
+
+    {
+        "Title": "Oppenheimer", 
+        "Genre": "", 
+        "Release Date": "07/21/2023", 
+        "Description": "", 
+        "Actors": []
+    },
+
+    {
+        "Title": "Dune: Part Two", 
+        "Genre": "", 
+        "Release Date": "03/01/2024", 
+        "Description": "", 
+        "Actors": []
+    },
+
+    {
+        "Title": "Spirited Away", 
+        "Genre": "", 
+        "Release Date": "07/20/2001", 
+        "Description": "", 
+        "Actors": []
+    },
+
+    {
+        "Title": "Howl's Moving Castle", 
+        "Genre": "", 
+        "Release Date": "09/07/2004", 
+        "Description": "", 
+        "Actors": []
+    },
+
+    {
+        "Title": "Ponyo", 
+        "Genre": "", 
+        "Release Date": "07/19/2008", 
+        "Description": "", 
+        "Actors": []
+    },
+
+    {
+        "Title": "My Neighbor Totoro", 
+        "Genre": "", 
+        "Release Date": "04/16/1988", 
+        "Description": "", 
+        "Actors": []
+    },
+    
+    {
+        "Title": "Shrek", 
+        "Genre": "", 
+        "Release Date": "04/22/2001", 
+        "Description": "", 
+        "Actors": []
+    }
+]
