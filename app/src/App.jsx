@@ -44,8 +44,11 @@ function App() {
       <main>
         {selectedMovieId !== null ? (
           <MovieDetail
-            movie={selectedMovie}
-            onBack={() => setSelectedMovieId(null)}
+          movie={selectedMovie}
+          onBack={() => setSelectedMovieId(null)}
+          onAdd={addMovie}
+          onRemove={removeMovie}
+          isSaved={isSaved(selectedMovie.id)}
           />
         ) : (
           <>
