@@ -1,22 +1,23 @@
-
 import { useState } from 'react'
 import Navbar from './components/Navbar'
 import SearchBar from './components/SearchBar'
+import MovieGrid from './components/MovieGrid'
+import MovieDetail from './components/MovieDetail'
 import Watchlist from './components/Watchlist'
-import ReviewForm from './components/ReviewForm'
+import movies from './data/movies'
 import './App.css'
 
 function App() {
   const [savedMovies, setSavedMovies] = useState([])
-  const [selectedMovie, setSelectedMovie] = useState(null)
+  const [selectedMovieId, setSelectedMovieId] = useState(null)
+  const [searchQuery, setSearchQuery] = useState('')
 
-  // Temporary movie data until the shared mock movie data is merged
-  const availableMovies = [
-    { id: 1, title: 'Interstellar' },
-    { id: 2, title: 'Oppenheimer' },
-    { id: 3, title: 'The Dark Knight' },
-    { id: 4, title: 'Dune: Part Two' },
-  ]
+  const selectedMovie = movies.find((movie) => movie.id === selectedMovieId)
+
+  const trimmedQuery = searchQuery.trim()
+  const filteredMovies = movies.filter((movie) =>
+    movie.title.toLowerCase().includes(trimmedQuery.toLowerCase())
+  )
 
   function addMovie(movie) {
     setSavedMovies((current) =>
@@ -32,66 +33,65 @@ function App() {
     )
   }
 
+  function isSaved(id) {
+    return savedMovies.some((saved) => saved.id === id)
+  }
+
   return (
     <>
-      <Navbar />
+      <Navbar onBrowse={() => setSelectedMovieId(null)} />
 
       <main>
-        <h1>MovieHub</h1>
+        {selectedMovieId !== null ? (
+          <MovieDetail
+          movie={selectedMovie}
+          onBack={() => setSelectedMovieId(null)}
+          onAdd={addMovie}
+          onRemove={removeMovie}
+          isSaved={isSaved(selectedMovie.id)}
+          />
+        ) : (
+          <>
+            <h1>MovieHub</h1>
 
-        <SearchBar />
-
-        <section className="movie-section">
-          <h2>Available Movies</h2>
-
-          {availableMovies.map((movie) => (
-            <div key={movie.id}>
-              <p>{movie.title}</p>
-
-              <button
-                type="button"
-                onClick={() => addMovie(movie)}
-                disabled={savedMovies.some(
-                  (saved) => saved.id === movie.id
-                )}
-              >
-                {savedMovies.some((saved) => saved.id === movie.id)
-                  ? 'Already Saved'
-                  : 'Add to Watchlist'}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSelectedMovie(movie)}
-              >
-                Rate / Review
-              </button>
-            </div>
-          ))}
-        </section>
-
-        {selectedMovie && (
-          <section className="movie-section">
-            <h2>Review: {selectedMovie.title}</h2>
-
-            <ReviewForm
-              key={selectedMovie.id}
-              movieId={selectedMovie.id}
+            <SearchBar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
             />
 
-            <button
-              type="button"
-              onClick={() => setSelectedMovie(null)}
-            >
-              Close Review
-            </button>
-          </section>
-        )}
+            <section className="movie-section">
+              <h2>{trimmedQuery ? 'Search Results' : 'Popular Movies'}</h2>
 
-        <Watchlist
-          movies={savedMovies}
-          onRemove={removeMovie}
-        />
+              <p className="search-status" aria-live="polite">
+                {trimmedQuery &&
+                  `${filteredMovies.length} ${
+                    filteredMovies.length === 1 ? 'movie' : 'movies'
+                  } found for "${trimmedQuery}"`}
+              </p>
+
+              {filteredMovies.length === 0 ? (
+                <div className="empty-state">
+                  <p>No movies match "{trimmedQuery}".</p>
+                  <button type="button" onClick={() => setSearchQuery('')}>
+                    Clear search
+                  </button>
+                </div>
+              ) : (
+                <MovieGrid
+                  movies={filteredMovies}
+                  onSelect={setSelectedMovieId}
+                  isSaved={isSaved}
+                  onAddToWatchlist={addMovie}
+                />
+              )}
+            </section>
+
+            <Watchlist
+              movies={savedMovies}
+              onRemove={removeMovie}
+            />
+          </>
+        )}
       </main>
     </>
   )

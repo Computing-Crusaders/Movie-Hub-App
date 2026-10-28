@@ -1,9 +1,8 @@
-
 function Watchlist({ movies = [], onRemove }) {
   return (
-    <main>
+    <section id="watchlist" aria-labelledby="watchlist-heading">
       <section className="hero">
-        <h1>My Watchlist</h1>
+        <h2 id="watchlist-heading">My Watchlist</h2>
         <p>Movies you have saved to watch later.</p>
       </section>
 
@@ -30,7 +29,7 @@ function Watchlist({ movies = [], onRemove }) {
           </div>
         )}
       </section>
-    </main>
+    </section>
   )
 }
 
