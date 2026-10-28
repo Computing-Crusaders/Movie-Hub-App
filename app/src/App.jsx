@@ -39,7 +39,7 @@ function App() {
 
   return (
     <>
-      <Navbar />
+      <Navbar onBrowse={() => setSelectedMovieId(null)} />
 
       <main>
         {selectedMovieId !== null ? (
