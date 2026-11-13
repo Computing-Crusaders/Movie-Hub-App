@@ -133,6 +133,97 @@ The terminal will display the local development URL for the application.
 
 > **Note:** The exact React project directory and setup instructions may be updated as Milestone 2 development progresses.
 
+## Backend and Accounts (Milestone 3)
+
+<!-- AI-assisted - see AI-USAGE.md #1 -->
+
+MovieHub has a small custom backend for accounts and shared reviews. It lives in `server/` and is built with **Node.js + Express** and **SQLite**. The React/Vite app in `app/` talks to it through `/api`. Movie data is still the local/mock data for now; live TMDB integration is not part of the backend or auth work.
+
+### Requirements
+
+- **Node.js 22.13 or newer** (check with `node -v`). The backend uses Node's built-in `node:sqlite` module, so there is no database to install and no native build step.
+- npm (installed with Node).
+
+### Run it locally
+
+You need **two terminals**, both started from the repository root.
+
+**Terminal 1 - backend (port 3001):**
+
+```bash
+cd server
+npm install
+npm start
+```
+
+The terminal should print `MovieHub server listening on http://localhost:3001`. Leave it running.
+
+**Terminal 2 - frontend (port 5173):**
+
+```bash
+cd app
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173>. During development Vite forwards every `/api` request to the backend on port 3001, so the backend must be running for login, account creation, and reviews to work. This proxy only applies to `npm run dev`; it is not a deployment setup.
+
+### Configuration
+
+The backend works with no configuration. To change its defaults, copy `server/.env.example` to `server/.env` and edit the copy:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `PORT` | `3001` | Port the API listens on. If you change it, also update the `/api` proxy target in `app/vite.config.js`. |
+| `DATABASE_PATH` | `./data/moviehub.db` | SQLite database file. Created automatically on first run. |
+
+No secrets are needed. `.env` files and database files (`*.db`) are git-ignored. To reset all accounts and reviews, stop the server and delete `server/data/moviehub.db`.
+
+### API
+
+| Method and path | Login required | Purpose |
+| --- | --- | --- |
+| `POST /api/auth/register` | No | Create an account. Returns the user and a session token. |
+| `POST /api/auth/login` | No | Log in. Returns the user and a session token. |
+| `GET /api/auth/me` | Yes | Return the logged-in user (used to restore the session after a refresh). |
+| `POST /api/auth/logout` | Yes | End the current session. |
+| `GET /api/movies/:movieId/reviews` | No | List all reviews for a TMDB movie ID. |
+| `PUT /api/movies/:movieId/reviews/me` | Yes | Create or update your own review. |
+| `DELETE /api/movies/:movieId/reviews/me` | Yes | Delete your own review. |
+
+Protected requests send `Authorization: Bearer <session token>`.
+
+Rules enforced by the server:
+
+- Usernames are 3-30 characters and unique (case-insensitive). Passwords are 8-128 characters.
+- A review has an integer rating from 1 to 5 and optional text of up to 500 characters. Each user has at most one review per movie, and can only change or delete their own.
+
+The review endpoints and `app/src/services/reviewService.js` are ready to use. The review form itself is a separate feature slice and still works as it did before.
+
+### How accounts are kept safe
+
+- Passwords are hashed on the server with Node's built-in `scrypt` and a random salt per password. Plaintext passwords are never stored, logged, or returned.
+- The browser stores only a random session token (in `localStorage`), never a password. The server stores only a SHA-256 hash of that token, and sessions expire after 7 days.
+- Old Milestone 2 mock accounts (`movieHubUsers` in `localStorage`) are deleted when the app loads. They are not migrated.
+- Per-user preferences stay in the browser's `localStorage`, under `moviehub-preferences:<user id>`.
+- This is a course prototype. It has no rate limiting, password reset, or HTTPS setup, and a token kept in `localStorage` is readable by any script on the page (an `httpOnly` cookie would be the safer choice in production).
+
+### Tests
+
+```bash
+cd server
+npm test
+```
+
+Backend tests use an in-memory SQLite database and cover registration, login, session restore and logout, session expiry, password safety, and review permissions.
+
+```bash
+cd app
+npm test
+```
+
+Frontend tests cover the API client, the auth service, the login and create-account forms, `AuthPanel`, and the preferences hook.
+
 ## Development Workflow
 
 The team uses **GitHub Issues** and a **GitHub Project board** to organize and track development.

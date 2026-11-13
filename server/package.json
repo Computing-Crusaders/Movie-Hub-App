@@ -1,0 +1,22 @@
+{
+  "name": "moviehub-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Small Express + SQLite backend for MovieHub auth and shared reviews",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.0"
+  }
+}

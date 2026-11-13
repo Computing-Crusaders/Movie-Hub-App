@@ -1,0 +1,134 @@
+// AI-assisted - see AI-USAGE.md #1
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import AuthProvider from '../context/AuthProvider'
+import * as authService from '../services/authService.js'
+import AuthPanel from './AuthPanel'
+
+// The network is replaced; the real AuthProvider, forms and hooks are used.
+vi.mock('../services/authService.js')
+
+// "Login" is both a tab and the form's submit button; this finds the submit one.
+function loginSubmitButton() {
+  return screen.getAllByRole('button', { name: 'Login' }).find((button) => button.type === 'submit')
+}
+
+function renderPanel() {
+  return render(
+    <AuthProvider>
+      <AuthPanel />
+    </AuthProvider>
+  )
+}
+
+beforeEach(() => {
+  vi.resetAllMocks()
+  authService.fetchCurrentUser.mockResolvedValue(null)
+  authService.logout.mockResolvedValue()
+})
+
+describe('AuthPanel', () => {
+  it('shows the login form by default and switches to create account', async () => {
+    renderPanel()
+
+    expect(await screen.findByRole('button', { name: 'Login', pressed: true })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Confirm Password')).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Create User' }))
+
+    expect(screen.getByLabelText('Confirm Password')).toBeInTheDocument()
+  })
+
+  it('removes old M2 accounts on load', async () => {
+    renderPanel()
+    await screen.findByRole('button', { name: 'Create User' })
+
+    expect(authService.removeLegacyAccounts).toHaveBeenCalled()
+  })
+
+  it('restores a logged-in user after a refresh', async () => {
+    authService.fetchCurrentUser.mockResolvedValue({ id: 7, username: 'alice' })
+
+    renderPanel()
+
+    expect(await screen.findByText('alice')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Password')).not.toBeInTheDocument()
+  })
+
+  it('logs in and shows the success message', async () => {
+    authService.login.mockResolvedValue({ id: 7, username: 'alice' })
+    renderPanel()
+
+    await userEvent.type(await screen.findByLabelText('Username'), 'alice')
+    await userEvent.type(screen.getByLabelText('Password'), 'password123')
+    await userEvent.click(loginSubmitButton())
+
+    expect(await screen.findByText('Logged in successfully.')).toBeInTheDocument()
+    expect(authService.login).toHaveBeenCalledWith('alice', 'password123')
+    // Returning users do not see the preferences onboarding.
+    expect(screen.queryByText(/Welcome to MovieHub/)).not.toBeInTheDocument()
+  })
+
+  it('shows the server error for a failed login', async () => {
+    authService.login.mockRejectedValue(new Error('Invalid username or password.'))
+    renderPanel()
+
+    await userEvent.type(await screen.findByLabelText('Username'), 'alice')
+    await userEvent.type(screen.getByLabelText('Password'), 'wrong-password')
+    await userEvent.click(loginSubmitButton())
+
+    expect(await screen.findByText('Invalid username or password.')).toBeInTheDocument()
+  })
+
+  it('creates an account, shows preferences onboarding, and saves them per user', async () => {
+    authService.register.mockResolvedValue({ id: 42, username: 'newuser' })
+    renderPanel()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Create User' }))
+    await userEvent.type(screen.getByLabelText('Username'), 'newuser')
+    await userEvent.type(screen.getByLabelText('Password'), 'password123')
+    await userEvent.type(screen.getByLabelText('Confirm Password'), 'password123')
+    await userEvent.click(screen.getByRole('button', { name: 'Create Account' }))
+
+    expect(await screen.findByText('Welcome to MovieHub, newuser!')).toBeInTheDocument()
+
+    await userEvent.click(screen.getByLabelText('Drama'))
+    await userEvent.click(screen.getByRole('button', { name: 'Save Preferences' }))
+
+    expect(await screen.findByText('Preferences saved successfully.')).toBeInTheDocument()
+
+    const saved = JSON.parse(localStorage.getItem('moviehub-preferences:42'))
+    expect(saved.genres).toEqual(['Drama'])
+    // Nothing in localStorage contains the password.
+    expect(JSON.stringify({ ...localStorage })).not.toContain('password123')
+  })
+
+  it('clears the old "logged out" message when a new login fails', async () => {
+    authService.fetchCurrentUser.mockResolvedValue({ id: 7, username: 'alice' })
+    authService.login.mockRejectedValue(new Error('Could not reach the server. Is it running?'))
+    renderPanel()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Log out' }))
+    expect(await screen.findByText('You have been logged out.')).toBeInTheDocument()
+
+    await userEvent.type(screen.getByLabelText('Username'), 'alice')
+    await userEvent.type(screen.getByLabelText('Password'), 'password123')
+    await userEvent.click(loginSubmitButton())
+
+    expect(await screen.findByText('Could not reach the server. Is it running?')).toBeInTheDocument()
+    expect(screen.queryByText('You have been logged out.')).not.toBeInTheDocument()
+  })
+
+  it('logs out', async () => {
+    authService.fetchCurrentUser.mockResolvedValue({ id: 7, username: 'alice' })
+    renderPanel()
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Log out' }))
+
+    expect(await screen.findByText('You have been logged out.')).toBeInTheDocument()
+    expect(authService.logout).toHaveBeenCalled()
+    expect(screen.getByLabelText('Username')).toBeInTheDocument()
+  })
+})
