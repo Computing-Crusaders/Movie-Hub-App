@@ -42,7 +42,7 @@ Planned endpoints include:
 - `/genre/movie/list`
 - `/discover/movie`
 
-For **Milestone 2**, the React application uses local/mock movie data rather than the live TMDB API.
+For **Milestone 2**, the React application used local/mock movie data. From **Milestone 3** the browse data comes from the live TMDB API (see [TMDB Setup](#tmdb-setup-live-movie-data)).
 
 ## Project Milestones
 
@@ -137,7 +137,7 @@ The terminal will display the local development URL for the application.
 
 <!-- AI-assisted - see AI-USAGE.md #1 -->
 
-MovieHub has a small custom backend for accounts and shared reviews. It lives in `server/` and is built with **Node.js + Express** and **SQLite**. The React/Vite app in `app/` talks to it through `/api`. Movie data is still the local/mock data for now; live TMDB integration is not part of the backend or auth work.
+MovieHub has a small custom backend for accounts and shared reviews. It lives in `server/` and is built with **Node.js + Express** and **SQLite**. The React/Vite app in `app/` talks to it through `/api`. Movie data comes from TMDB, not from this backend (see TMDB Setup).
 
 ### Requirements
 
@@ -177,7 +177,7 @@ The backend works with no configuration. To change its defaults, copy `server/.e
 | `PORT` | `3001` | Port the API listens on. If you change it, also update the `/api` proxy target in `app/vite.config.js`. |
 | `DATABASE_PATH` | `./data/moviehub.db` | SQLite database file. Created automatically on first run. |
 
-No secrets are needed. `.env` files and database files (`*.db`) are git-ignored. To reset all accounts and reviews, stop the server and delete `server/data/moviehub.db`.
+The backend needs no secrets (the TMDB key is a frontend setting, see TMDB Setup). `.env` files and database files (`*.db`) are git-ignored. To reset all accounts and reviews, stop the server and delete `server/data/moviehub.db`.
 
 ### API
 
@@ -223,6 +223,24 @@ npm test
 ```
 
 Frontend tests cover the API client, the auth service, the login and create-account forms, `AuthPanel`, and the preferences hook.
+
+## TMDB Setup (live movie data)
+
+<!-- AI-assisted - see AI-USAGE.md #2 -->
+
+The browse page loads live data from TMDB. Every teammate needs their own free TMDB credential; the key is never committed to git.
+
+1. Create a free account at [themoviedb.org](https://www.themoviedb.org/) and open **Settings -> API** to request a developer key.
+2. Copy either the **API Key** (short hex string) or the **API Read Access Token** (long, starts with `eyJ`). Both work.
+3. In `app/`, copy the template: `copy .env.example .env.local` (Windows) or `cp .env.example .env.local` (macOS/Linux).
+4. Open `app/.env.local` and replace the placeholder: `VITE_TMDB_API_KEY=your_real_key_here`
+5. Restart `npm run dev`. Vite only reads env files at startup.
+
+`app/.env.local` is git-ignored; `app/.env.example` (placeholder only) is the committed template. If the key is missing or still the placeholder, the app shows a message explaining how to set it up. Because the variable starts with `VITE_`, it is bundled into the browser code, so use a TMDB read key only and never reuse a credential that matters elsewhere.
+
+**TMDB logo (attribution):** the footer shows the required TMDB notice and, if present, an approved TMDB logo. Download one from TMDB's [logos and attribution page](https://www.themoviedb.org/about/logos-attribution) and save it as `app/public/images/tmdb-logo.svg` (it is hidden automatically if the file is missing).
+
+TMDB code lives in `app/src/api/tmdbClient.js` (requests and auth), `app/src/services/tmdbMapper.js` (TMDB -> MovieHub shape), `app/src/services/genreService.js` (genre id -> name) and `app/src/services/movieService.js` (popular, search, details).
 
 ## Development Workflow
 

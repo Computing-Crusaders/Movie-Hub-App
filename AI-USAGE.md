@@ -231,3 +231,27 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
   (`npm install -D jsdom@29`) after an engine warning on Node 24.13. Teammate-owned files
   (watchlist, review form, movie detail and routing, filtering and sorting, search, and the
   mock movie data) were not modified.
+
+- **Follow-up (2026-11-14):** moved the logged-in username and Log out button to the navbar
+  (`app/src/components/UserMenu.jsx`, `.css`, `.test.jsx`; small `Navbar.jsx` change) and made the
+  "Logged in successfully." note disappear after a few seconds (`AuthProvider.jsx`,
+  `authContext.js`, `useAuth.js`, `AuthPanel.jsx`, `AuthPanel.css`, `AuthPanel.test.jsx`,
+  `App.test.jsx`). Prompt: "instead of having that 'logged in as x' it has a temporary note that
+  says something like 'logged in successfully' that disappears after some time and the name of the
+  user can be in the top right that shows who's logged in".
+
+### #2 - Milestone 3 TMDB API integration (client, mapper, genre helper, tests)
+- **Date:** 2026-11-14
+- **Member:** David Zajac
+- **Tool / model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Stage B (UI wiring) files:** `app/src/App.jsx` (edited: live data, loading/error/empty
+  states, attribution), `app/src/hooks/useMovies.js`, `app/src/hooks/useMovies.test.jsx`,
+  `app/src/hooks/useMovieDetails.js`, `app/src/hooks/useMovieDetails.test.jsx`,
+  `app/src/components/TmdbAttribution.jsx`, `.css`, `.test.jsx`, `app/src/App.test.jsx`,
+  `app/src/services/tmdbMapper.js` and its test (poster placeholder)
+- **Files (Stage A, data layer):** `app/.env.example`, `app/src/api/tmdbClient.js`,
+  `app/src/api/tmdbClient.test.js`, `app/src/services/tmdbMapper.js`,
+  `app/src/services/tmdbMapper.test.js`, `app/src/services/genreService.js`,
+  `app/src/services/movieService.js`, `app/src/services/movieService.test.js`,
+  `README.md` (new "TMDB Setup" section and two updated lines)
+- **Prompt (verbatim):** "yes, lets do that, make sure when doing it to make a file that my API key would go in to read the data and which file it should go in" (following the board task "[M3] TMDB API integration - David").

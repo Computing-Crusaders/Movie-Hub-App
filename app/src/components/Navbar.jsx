@@ -1,4 +1,5 @@
 import AuthPanel from './AuthPanel'
+import UserMenu from './UserMenu'
 
 function Navbar({ onBrowse }) {
   function handleBrowseClick(event) {
@@ -13,14 +14,18 @@ function Navbar({ onBrowse }) {
           MovieHub
         </a>
 
-        <ul className="nav-links">
-          <li>
-            <a href="/" onClick={handleBrowseClick}>Browse</a>
-          </li>
-          <li>
-            <a href="#watchlist">Watchlist</a>
-          </li>
-        </ul>
+        <div className="navbar-end">
+          <ul className="nav-links">
+            <li>
+              <a href="/" onClick={handleBrowseClick}>Browse</a>
+            </li>
+            <li>
+              <a href="#watchlist">Watchlist</a>
+            </li>
+          </ul>
+
+          <UserMenu />
+        </div>
       </nav>
 
       <AuthPanel />

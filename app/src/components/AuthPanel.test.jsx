@@ -1,10 +1,11 @@
 // AI-assisted - see AI-USAGE.md #1
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import AuthProvider from '../context/AuthProvider'
+import AuthProvider, { NOTICE_DURATION_MS } from '../context/AuthProvider'
 import * as authService from '../services/authService.js'
 import AuthPanel from './AuthPanel'
+import UserMenu from './UserMenu'
 
 // The network is replaced; the real AuthProvider, forms and hooks are used.
 vi.mock('../services/authService.js')
@@ -17,6 +18,7 @@ function loginSubmitButton() {
 function renderPanel() {
   return render(
     <AuthProvider>
+      <UserMenu />
       <AuthPanel />
     </AuthProvider>
   )
@@ -130,5 +132,28 @@ describe('AuthPanel', () => {
     expect(await screen.findByText('You have been logged out.')).toBeInTheDocument()
     expect(authService.logout).toHaveBeenCalled()
     expect(screen.getByLabelText('Username')).toBeInTheDocument()
+  })
+
+  it('shows the logged-in note temporarily, then removes it while the user stays logged in', async () => {
+    authService.login.mockResolvedValue({ id: 7, username: 'alice' })
+    renderPanel()
+    await userEvent.type(await screen.findByLabelText('Username'), 'alice')
+    await userEvent.type(screen.getByLabelText('Password'), 'password123')
+
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    try {
+      await userEvent.click(loginSubmitButton())
+      expect(await screen.findByText('Logged in successfully.')).toBeInTheDocument()
+      // The username is shown in the navbar menu, not in the note.
+      expect(screen.getByText('alice')).toBeInTheDocument()
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(NOTICE_DURATION_MS + 100)
+      })
+      expect(screen.queryByText('Logged in successfully.')).not.toBeInTheDocument()
+      expect(screen.getByText('alice')).toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

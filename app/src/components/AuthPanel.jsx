@@ -8,45 +8,42 @@ import PreferencesForm from './PreferencesForm'
 import './AuthPanel.css'
 
 function AuthPanel() {
-  const { user, loading, login, register, logout } = useAuth()
+  const { user, loading, notice, announce, login, register } = useAuth()
   const [, savePreferences] = usePreferences(user?.id)
 
   const [mode, setMode] = useState('login')
   const [showPreferences, setShowPreferences] = useState(false)
-  const [message, setMessage] = useState('')
 
   function changeMode(newMode) {
     setMode(newMode)
-    setMessage('')
+    announce('')
   }
 
   async function handleLogin(username, password) {
-    setMessage('')
     await login(username, password)
     // Returning users go straight into the normal logged-in state.
+    // ("Logged in successfully." is announced by the AuthProvider and fades away.)
     setShowPreferences(false)
-    setMessage('Logged in successfully.')
   }
 
   async function handleRegister(username, password) {
-    setMessage('')
     await register(username, password)
     // Only show onboarding immediately after creating an account.
     setShowPreferences(true)
-    setMessage('')
   }
 
   function handleSavePreferences(preferences) {
     savePreferences(preferences)
     setShowPreferences(false)
-    setMessage('Preferences saved successfully.')
+    announce('Preferences saved successfully.')
   }
 
-  async function handleLogout() {
-    await logout()
-    setShowPreferences(false)
-    setMessage('You have been logged out.')
-  }
+  // One live region for status notes; the note itself disappears after a few seconds.
+  const noticeRegion = (
+    <div className="auth-notice" role="status">
+      {notice && <p className="auth-message">{notice}</p>}
+    </div>
+  )
 
   if (loading) {
     return (
@@ -62,26 +59,10 @@ function AuthPanel() {
     return <PreferencesForm username={user.username} onSave={handleSavePreferences} />
   }
 
+  // Logged in: the username and "Log out" live in the navbar (UserMenu), so only the
+  // temporary note shows here.
   if (user) {
-    return (
-      <div className="auth-panel">
-        <div className="logged-in-user">
-          <span>
-            Logged in as <strong>{user.username}</strong>
-          </span>
-
-          <button type="button" onClick={handleLogout}>
-            Log out
-          </button>
-        </div>
-
-        {message && (
-          <p className="auth-message" aria-live="polite">
-            {message}
-          </p>
-        )}
-      </div>
-    )
+    return <div className="auth-panel auth-panel-notice">{noticeRegion}</div>
   }
 
   return (
@@ -110,11 +91,7 @@ function AuthPanel() {
         <LoginForm onSubmit={handleLogin} />
       )}
 
-      {message && (
-        <p className="auth-message" aria-live="polite">
-          {message}
-        </p>
-      )}
+      {noticeRegion}
     </div>
   )
 }

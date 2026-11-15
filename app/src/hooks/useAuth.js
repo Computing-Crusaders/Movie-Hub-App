@@ -2,7 +2,8 @@
 import { useContext } from 'react'
 import { AuthContext } from '../context/authContext.js'
 
-// Returns { user, loading, register, login, logout }.
+// Returns { user, loading, notice, announce, register, login, logout }.
+// `notice` is a short status message that clears itself; announce('text') sets one.
 // `user` is null when logged out, or { id, username } when logged in.
 export function useAuth() {
   const context = useContext(AuthContext)
