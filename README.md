@@ -113,25 +113,90 @@ Each team member is responsible for a primary vertical feature slice:
 
 Shared React foundation, styling, testing, review, and submission work is coordinated through the team's GitHub Project board.
 
-## Running the React Application
+## Quick Start
 
-After cloning the repository, navigate to the React project directory.
+<!-- AI-assisted - see AI-USAGE.md #2 -->
 
-Install the project dependencies:
+Follow these steps in order to run MovieHub on your own computer. You need **two terminals** and your own free TMDB API key.
+
+### 1. Requirements
+
+- **Git** and **Node.js 22.13 or newer** (check with `node -v`; npm comes with Node).
+- A free account at [themoviedb.org](https://www.themoviedb.org/) (step 3).
+
+### 2. Clone the repository
 
 ```bash
+git clone https://github.com/Web-Dev-Group-2026/web-dev-project.git
+cd web-dev-project
+```
+
+Until the Milestone 3 pull request is merged, also switch to its branch: `git checkout m3-backend-auth`.
+
+### 3. Get your own TMDB API key
+
+1. Log in at [themoviedb.org](https://www.themoviedb.org/), open **Settings -> API**, and request a developer key. TMDB asks for a short form (app name, a URL, and what it is for); a personal or school project is fine, and a placeholder URL such as `http://localhost` works.
+2. Copy the **API Key** (short hex string) or the **API Read Access Token** (long, starts with `eyJ`). Either works. Do not use your account password.
+
+### 4. Install and configure
+
+```bash
+cd app
 npm install
 ```
 
-Start the development server:
+Then create your local key file in the same `app/` folder and paste your key into it:
 
 ```bash
+copy .env.example .env.local      # Windows
+cp .env.example .env.local        # macOS / Linux
+```
+
+Open `app/.env.local` and replace the placeholder so the line reads `VITE_TMDB_API_KEY=` followed by your key. `.env.local` is git-ignored, so your key is never committed. Never put your real key in `.env.example`.
+
+Install the backend too (from the repository root):
+
+```bash
+cd ../server
+npm install
+```
+
+### 5. Run it (two terminals, both from the repository root)
+
+**Terminal 1 - backend (port 3001):**
+
+```bash
+cd server
+npm start
+```
+
+It should print `MovieHub server listening on http://localhost:3001`. Leave it running.
+
+**Terminal 2 - frontend (port 5173):**
+
+```bash
+cd app
 npm run dev
 ```
 
-The terminal will display the local development URL for the application.
+Open <http://localhost:5173>. Popular movies should load with posters.
 
-> **Note:** The exact React project directory and setup instructions may be updated as Milestone 2 development progresses.
+### 6. What needs what
+
+| Feature | Needs |
+| --- | --- |
+| Browsing, search and movie details | Your TMDB key (frontend only) |
+| Login, create account, reviews | The backend running in Terminal 1 (no key needed) |
+
+### If something looks wrong
+
+- **"TMDB API key is missing"**: check that the file is named exactly `app/.env.local`, that the line starts with `VITE_TMDB_API_KEY=`, and that you **restarted** `npm run dev` after saving (Vite only reads env files at startup).
+- **"TMDB rejected the API key"**: the key was copied wrong. Copy it again from TMDB's API settings.
+- **"Could not reach the server. Is it running?"** when logging in: start the backend (Terminal 1).
+- **Engine or `node:sqlite` errors**: your Node is too old. Install Node 22.13 or newer.
+- **Run the tests** with `npm test` inside `app/` or `server/`.
+
+More detail: [TMDB Setup](#tmdb-setup-live-movie-data) and [Backend and Accounts](#backend-and-accounts-milestone-3).
 
 ## Backend and Accounts (Milestone 3)
 
@@ -146,7 +211,7 @@ MovieHub has a small custom backend for accounts and shared reviews. It lives in
 
 ### Run it locally
 
-You need **two terminals**, both started from the repository root.
+These are the same steps as the [Quick Start](#quick-start); you need **two terminals**, both started from the repository root.
 
 **Terminal 1 - backend (port 3001):**
 
@@ -230,7 +295,7 @@ Frontend tests cover the API client, the auth service, the login and create-acco
 
 The browse page loads live data from TMDB. Every teammate needs their own free TMDB credential; the key is never committed to git.
 
-1. Create a free account at [themoviedb.org](https://www.themoviedb.org/) and open **Settings -> API** to request a developer key.
+1. Create a free account at [themoviedb.org](https://www.themoviedb.org/) and open **Settings -> API** to request a developer key (a short form; a personal or school project is fine).
 2. Copy either the **API Key** (short hex string) or the **API Read Access Token** (long, starts with `eyJ`). Both work.
 3. In `app/`, copy the template: `copy .env.example .env.local` (Windows) or `cp .env.example .env.local` (macOS/Linux).
 4. Open `app/.env.local` and replace the placeholder: `VITE_TMDB_API_KEY=your_real_key_here`
