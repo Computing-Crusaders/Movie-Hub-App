@@ -1,73 +1,73 @@
 [
     {
         "Title": "The Dark Knight", 
-        "Genre": "", 
+        "Genres": ["",""], 
         "Release Date": "07/18/2008", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "", 
+        "Actors": ["","","","","","","","","",""]
     },
 
     {
         "Title": "Interstellar", 
-        "Genre": "", 
+        "Genre": ["",""], 
         "Release Date": "11/07/2014", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "", 
+        "Actors": ["","","","","","","","","",""]
     },
 
     {
         "Title": "Oppenheimer", 
-        "Genre": "", 
+        "Genre": ["",""], 
         "Release Date": "07/21/2023", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "", 
+        "Actors": ["","","","","","","","","",""]
     },
 
     {
         "Title": "Dune: Part Two", 
-        "Genre": "", 
+        "Genre": ["",""], 
         "Release Date": "03/01/2024", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "", 
+        "Actors": ["","","","","","","","","",""]
     },
 
     {
         "Title": "Spirited Away", 
-        "Genre": "", 
+        "Genre": ["",""], 
         "Release Date": "07/20/2001", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "", 
+        "Actors": ["","","","","","","","","",""]
     },
 
     {
         "Title": "Howl's Moving Castle", 
-        "Genre": "", 
+        "Genre": ["",""], 
         "Release Date": "09/07/2004", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "Based on the 1986 novel of the same name (translated in Japan as The Wizard's Howl and the Devil of Fire) by British writer Diana Wynne Jones, the movie is about a young milliner named Sophie, who is transformed into an old woman by a witch, and the wizard Howl.", 
+        "Actors": ["","","","","","","","","",""]
     },
 
     {
         "Title": "Ponyo", 
-        "Genre": "", 
+        "Genre": ["",""], 
         "Release Date": "07/19/2008", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "The film tells the story of Ponyo, a goldfish-like creature who escapes from the ocean and is helped by a five-year-old human boy named Sōsuke, after she is washed ashore while trapped in a glass jar. As they bond with each other, Ponyo desires to become a human girl, against the devastating circumstances brought about by her acquisition and use of magic.", 
+        "Actors": ["","","","","","","","","",""]
     },
 
     {
         "Title": "My Neighbor Totoro", 
-        "Genre": "", 
+        "Genre": ["",""], 
         "Release Date": "04/16/1988", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "The film, which is set Tokorozawa City, Saitama Prefecture, tells the story of a professor's two young daughters (Satsuki and Mei) and their interactions with friendly wood spirits in post-war rural Japan.", 
+        "Actors": ["","","","","","","","","",""]
     },
     
     {
         "Title": "Shrek", 
-        "Genre": "", 
+        "Genre": ["",""], 
         "Release Date": "04/22/2001", 
-        "Description": "", 
-        "Actors": []
+        "Overview": "", 
+        "Actors": ["","","","","","","","","",""]
     }
 ]

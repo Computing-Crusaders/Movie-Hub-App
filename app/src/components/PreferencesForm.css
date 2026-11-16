@@ -1,0 +1,56 @@
+.preferences-panel {
+  max-width: 700px;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+}
+
+.preferences-panel h2 {
+  margin-top: 0;
+}
+
+.preferences-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.preferences-form fieldset {
+  padding: 1rem;
+}
+
+.genre-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.genre-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.preferences-form select {
+  padding: 0.6rem;
+  font-size: 1rem;
+}
+
+.preferences-form button {
+  justify-self: start;
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+}
+
+.preferences-message {
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .preferences-panel {
+    padding: 1rem;
+  }
+
+  .genre-options {
+    grid-template-columns: 1fr;
+  }
+}
