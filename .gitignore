@@ -1,0 +1,27 @@
+# AI-assisted - see AI-USAGE.md #1
+# Dependencies
+node_modules
+
+# Local database files (never commit user data)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+server/data/
+
+# Environment files (keep only the example)
+.env
+.env.*
+!.env.example
+
+# Logs and build output
+logs
+*.log
+dist
+
+# OS / editor
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
