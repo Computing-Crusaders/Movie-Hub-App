@@ -4,7 +4,9 @@ import SearchBar from './components/SearchBar'
 import MovieGrid from './components/MovieGrid'
 import MovieDetail from './components/MovieDetail'
 import Watchlist from './components/Watchlist'
-import movies from './data/movies'
+import TmdbAttribution from './components/TmdbAttribution'
+import { useMovies } from './hooks/useMovies'
+import { useMovieDetails } from './hooks/useMovieDetails'
 import './App.css'
 
 function App() {
@@ -12,12 +14,18 @@ function App() {
   const [selectedMovieId, setSelectedMovieId] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
 
-  const selectedMovie = movies.find((movie) => movie.id === selectedMovieId)
-
+  // AI-assisted - see AI-USAGE.md #2
+  // Movies now come from TMDB (popular, or search results for the current query).
   const trimmedQuery = searchQuery.trim()
-  const filteredMovies = movies.filter((movie) =>
-    movie.title.toLowerCase().includes(trimmedQuery.toLowerCase())
-  )
+  const { movies, status, error, retry } = useMovies(searchQuery)
+
+  // The selected movie comes from the last loaded list or the watchlist; TMDB list
+  // results have no runtime, so full details are fetched and merged in.
+  const listedMovie =
+    movies.find((movie) => movie.id === selectedMovieId) ??
+    savedMovies.find((movie) => movie.id === selectedMovieId)
+  const movieDetails = useMovieDetails(listedMovie ? selectedMovieId : null)
+  const selectedMovie = listedMovie && { ...listedMovie, ...movieDetails }
 
   function addMovie(movie) {
     setSavedMovies((current) =>
@@ -42,7 +50,7 @@ function App() {
       <Navbar onBrowse={() => setSelectedMovieId(null)} />
 
       <main>
-        {selectedMovieId !== null ? (
+        {selectedMovie ? (
           <MovieDetail
           movie={selectedMovie}
           onBack={() => setSelectedMovieId(null)}
@@ -52,7 +60,9 @@ function App() {
           />
         ) : (
           <>
-            <h1>MovieHub</h1>
+            <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+              MovieHub
+            </h1>
 
             <SearchBar
               searchQuery={searchQuery}
@@ -63,22 +73,43 @@ function App() {
               <h2>{trimmedQuery ? 'Search Results' : 'Popular Movies'}</h2>
 
               <p className="search-status" aria-live="polite">
-                {trimmedQuery &&
-                  `${filteredMovies.length} ${
-                    filteredMovies.length === 1 ? 'movie' : 'movies'
+                {trimmedQuery && status === 'success' &&
+                  `${movies.length} ${
+                    movies.length === 1 ? 'movie' : 'movies'
                   } found for "${trimmedQuery}"`}
               </p>
 
-              {filteredMovies.length === 0 ? (
-                <div className="empty-state">
-                  <p>No movies match "{trimmedQuery}".</p>
-                  <button type="button" onClick={() => setSearchQuery('')}>
-                    Clear search
+              {status === 'loading' && (
+                <p className="empty-state" role="status">Loading movies...</p>
+              )}
+
+              {status === 'error' && (
+                <div className="empty-state" role="alert">
+                  <p>{error.message}</p>
+                  <button type="button" onClick={retry}>
+                    Try again
                   </button>
                 </div>
-              ) : (
+              )}
+
+              {status === 'success' && movies.length === 0 && (
+                <div className="empty-state">
+                  <p>
+                    {trimmedQuery
+                      ? `No movies match "${trimmedQuery}".`
+                      : 'No movies to show right now.'}
+                  </p>
+                  {trimmedQuery && (
+                    <button type="button" onClick={() => setSearchQuery('')}>
+                      Clear search
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {status === 'success' && movies.length > 0 && (
                 <MovieGrid
-                  movies={filteredMovies}
+                  movies={movies}
                   onSelect={setSelectedMovieId}
                   isSaved={isSaved}
                   onAddToWatchlist={addMovie}
@@ -93,6 +124,8 @@ function App() {
           </>
         )}
       </main>
+
+      <TmdbAttribution />
     </>
   )
 }

@@ -46,19 +46,20 @@
   padding: 0.5rem 0.75rem;
 }
 
-.logged-in-user {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.logged-in-user button {
-  cursor: pointer;
-  padding: 0.5rem 0.75rem;
-}
-
 .auth-message {
   margin-top: 0.75rem;
+}
+
+/* When logged in, the panel only holds the temporary note, so it takes no space when empty. */
+.auth-panel-notice {
+  padding-top: 0;
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.auth-panel-notice .auth-message {
+  margin: 0;
+  padding: 0.5rem 0;
 }
 
 @media (max-width: 600px) {
@@ -74,8 +75,4 @@
     grid-column: 1;
   }
 
-  .logged-in-user {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }

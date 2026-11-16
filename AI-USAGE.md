@@ -1,0 +1,257 @@
+# AI-USAGE.md
+
+This file logs every time an AI tool contributed to submitted code in this project.
+See the course AI policy (`ai-policy.md`). Each AI-assisted file carries a marker
+comment: `// AI-assisted - see AI-USAGE.md #<n>`.
+
+---
+
+## Log
+
+### #1 - Milestone 3 backend, auth, and shared-reviews API, plus frontend auth integration
+- **Date:** 2026-11-13
+- **Member:** David Zajac
+- **Tool / model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Note on earlier work:** An earlier attempt at this same feature using a paid model was
+  discarded. None of its code is part of this submitted implementation. This implementation
+  was generated from scratch, starting from a clean snapshot of the project.
+- **Files:**
+  - Backend (`server/`): `package.json`, `.env.example`, `src/index.js`, `src/app.js`,
+    `src/db.js`, `src/password.js`, `src/sessions.js`, `src/middleware/requireAuth.js`,
+    `src/routes/auth.js`, `src/routes/reviews.js`, `tests/helpers.js`, `tests/auth.test.js`,
+    `tests/reviews.test.js`
+  - Frontend, new (`app/src/`): `api/client.js`, `api/client.test.js`,
+    `services/authService.js`, `services/authService.test.js`, `services/reviewService.js`,
+    `context/authContext.js`, `context/AuthProvider.jsx`, `hooks/useAuth.js`,
+    `hooks/usePreferences.js`, `hooks/usePreferences.test.js`, `components/LoginForm.jsx`,
+    `components/LoginForm.test.jsx`, `components/CreateAccountForm.jsx`,
+    `components/CreateAccountForm.test.jsx`, `components/AuthPanel.test.jsx`,
+    `test/setup.js`
+  - Frontend, edited: `app/src/components/AuthPanel.jsx` (rewritten and split into forms),
+    `app/src/main.jsx` (wrapped in `AuthProvider`), `app/vite.config.js` (`/api` proxy and
+    test settings), `app/package.json` and `app/package-lock.json` (test scripts and
+    dev dependencies)
+  - Project root: `.gitignore`, `README.md` (new "Backend and Accounts" section only),
+    `AI-USAGE.md`
+  - JSON files (`package.json`, `package-lock.json`) cannot hold comments, so they have no
+    marker line; they are listed here instead.
+- **Prompt (verbatim):** three prompts defined the work. Later messages were short
+  follow-ups (approvals such as "go", pasted terminal output from running the tests,
+  screenshots of the running app, and questions about unpacking the zip files).
+
+  Prompt 1 (initial request, sent as a text attachment):
+
+  ```text
+  I need help implementing part of my CSCI 3230U Web Application Development M3 project.
+
+  Important academic-integrity constraint:
+  This implementation must be created independently using this free model from the clean project state I provide. Do not assume, reproduce, or recreate code from any prior AI implementation. Build the feature independently from the requirements below.
+
+  You cannot access my local computer directly. Please give me complete file contents with exact file paths, and I will create or replace the files myself.
+
+  Do not tell me to commit, push, create branches, open PRs, modify GitHub issues/project boards, tag releases, or make remote changes.
+
+  Project:
+  MovieHub is a React/Vite movie discovery application.
+
+  Existing team ownership:
+  - David: backend/auth foundation and search/TMDB integration
+  - Krisha: persisted watchlist and watchlist page
+  - Swhaib: review UI
+  - Mariyam: movie detail and routing
+  - Tobenna: filtering/sorting and deployment work
+
+  Do not take over another team member's UI slice.
+
+  I need a small custom backend and auth foundation.
+
+  Frontend requirements:
+  - React/Vite remains the main application
+  - TMDB remains the movie-data source
+  - do not implement live TMDB integration yet
+  - do not change the watchlist implementation
+  - do not implement the review UI
+  - do not implement routing/movie detail
+  - do not implement filtering/sorting
+
+  Backend requirements:
+  - Node.js + Express
+  - SQLite
+  - keep it small and understandable
+  - backend runs on port 3001
+  - React/Vite runs on port 5173
+  - Vite proxies `/api` requests to the server during development
+
+  Accounts/auth:
+  - create account with username and password
+  - username unique
+  - passwords must never be stored in plaintext
+  - hash passwords server-side using a secure Node approach
+  - login
+  - logout
+  - restore logged-in user after browser refresh
+  - browser may store a random session token, but never a password
+  - sessions expire
+  - remove or ignore any old M2 plaintext-password localStorage account data
+
+  Minimum auth API:
+  - POST `/api/auth/register`
+  - POST `/api/auth/login`
+  - GET `/api/auth/me`
+  - POST `/api/auth/logout`
+
+  Shared reviews backend only:
+  - GET `/api/movies/:movieId/reviews`
+  - PUT `/api/movies/:movieId/reviews/me`
+  - DELETE `/api/movies/:movieId/reviews/me`
+
+  Review requirements:
+  - keyed by TMDB movie ID
+  - users may create/update/delete only their own review
+  - everyone can read public reviews
+  - include rating and review text
+  - do not implement the review UI; Swhaib owns that
+
+  Frontend integration:
+  - small API client
+  - auth service functions
+  - review service functions
+  - React Context for logged-in user
+  - `useAuth` hook
+  - split login and create-account forms out of the oversized `AuthPanel`
+  - keep `AuthPanel` simple
+  - preserve existing M2 behavior where possible
+  - preferences remain per-user in localStorage using a small hook
+  - never store passwords in localStorage
+
+  Testing:
+  - frontend tests for auth forms/API client where appropriate
+  - backend tests for registration, login, session restore/logout, password safety, and review permissions
+  - use an in-memory SQLite database for backend tests if practical
+
+  Configuration:
+  - no secrets committed
+  - appropriate `.gitignore`
+  - `.env.example` only where necessary
+  - README local setup documentation
+  - no Supabase
+  - no Firebase
+  - no follow/user-search feature
+
+  Work in four stages and stop after each stage so I can add the files and test them:
+
+  Stage 1:
+  - server/database/auth/review API
+  - backend tests
+
+  Stage 2:
+  - frontend API client
+  - auth service
+  - review service
+  - AuthProvider/useAuth
+
+  Stage 3:
+  - split AuthPanel
+  - LoginForm/CreateAccountForm
+  - usePreferences
+  - frontend tests
+
+  Stage 4:
+  - README
+  - .env.example
+  - final cleanup
+
+  Before Stage 1:
+  1. inspect the clean files/project structure I provide
+  2. list exactly which files you plan to add or modify
+  3. explain how you will avoid touching Krisha, Swhaib, Mariyam, and Tobenna's slices
+  4. wait for me to say "go"
+
+  After each stage, tell me exactly which commands I should run locally to test it.
+
+  At the end:
+  - list every changed/new file
+  - explain what each does
+  - confirm no plaintext passwords or secrets exist
+  - confirm teammate-owned UI slices were not changed
+  - do not provide any git commit/push commands unless I explicitly ask later.
+  ```
+
+  Prompt 2 (decisions before Stage 1):
+
+  ```text
+  Before you start Stage 1, use these decisions:
+
+  1. Use Node's built-in `node:sqlite` and document that Node 22.13+ is required.
+  2. Use a random Bearer session token rather than an httpOnly cookie for this course prototype.
+
+  * Return the token after register/login.
+  * Store only the token in the browser.
+  * Never store the password.
+  * Store only a hash of the token on the server.
+  * Send it as `Authorization: Bearer <token>`.
+  * Sessions should expire.
+  * Keep this implementation small and understandable.
+
+  3. Use:
+
+  * usernames: 3–30 characters
+  * passwords: 8–128 characters
+  * reviews: integer rating 1–5 and text up to 500 characters
+
+  4. Delete the old `movieHubUsers` localStorage entry rather than migrating it.
+  5. For AI documentation, use `AI-USAGE.md` entry #1 for this submitted free-model implementation and mark AI-assisted files accordingly. Include a short truthful note that an earlier paid-model attempt was discarded and is not part of the submitted implementation.
+
+  Before generating code, confirm the exact model name you are currently using and whether it is the model available to me on Claude's free plan.
+  Then wait for me to say `go`.
+  ```
+
+  Prompt 3 (confirmation and start of Stage 1):
+
+  ```text
+  My Node version is: v24.13.0
+  I confirmed from Anthropic's current pricing/model information that Sonnet is available on the Claude Free plan, and I am using this through the regular Claude.ai free chat rather than Claude Code or API billing.
+  Use `AI-USAGE.md` entry #1 for this implementation.
+  Go ahead with Stage 1 only.
+  Please:
+
+  * implement only the backend/server files and backend tests from the plan
+  * keep the implementation independent from any earlier paid-model attempt
+  * add the `AI-assisted - see AI-USAGE.md #1` markers
+  * do not touch any frontend/team-owned files yet
+  * after Stage 1, stop and show me every file created, the complete commands I should run locally, and the expected test result before we proceed to Stage 2.
+  ```
+
+- **What it produced & what I changed:** The assistant produced all the files above in four
+  stages (backend, frontend API layer, auth forms and tests, documentation). I added them to
+  the project and tested each stage locally: backend tests, frontend tests, lint, build, and
+  manual checks in the browser. I did not rewrite the generated code by hand. After testing
+  I made two follow-up changes: I reported that stopping the backend showed "Request failed
+  (502)" instead of a clear message, and the assistant fixed it; and I installed jsdom 29
+  (`npm install -D jsdom@29`) after an engine warning on Node 24.13. Teammate-owned files
+  (watchlist, review form, movie detail and routing, filtering and sorting, search, and the
+  mock movie data) were not modified.
+
+- **Follow-up (2026-11-14):** moved the logged-in username and Log out button to the navbar
+  (`app/src/components/UserMenu.jsx`, `.css`, `.test.jsx`; small `Navbar.jsx` change) and made the
+  "Logged in successfully." note disappear after a few seconds (`AuthProvider.jsx`,
+  `authContext.js`, `useAuth.js`, `AuthPanel.jsx`, `AuthPanel.css`, `AuthPanel.test.jsx`,
+  `App.test.jsx`). Prompt: "instead of having that 'logged in as x' it has a temporary note that
+  says something like 'logged in successfully' that disappears after some time and the name of the
+  user can be in the top right that shows who's logged in".
+
+### #2 - Milestone 3 TMDB API integration (client, mapper, genre helper, tests)
+- **Date:** 2026-11-14
+- **Member:** David Zajac
+- **Tool / model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Stage B (UI wiring) files:** `app/src/App.jsx` (edited: live data, loading/error/empty
+  states, attribution), `app/src/hooks/useMovies.js`, `app/src/hooks/useMovies.test.jsx`,
+  `app/src/hooks/useMovieDetails.js`, `app/src/hooks/useMovieDetails.test.jsx`,
+  `app/src/components/TmdbAttribution.jsx`, `.css`, `.test.jsx`, `app/src/App.test.jsx`,
+  `app/src/services/tmdbMapper.js` and its test (poster placeholder)
+- **Files (Stage A, data layer):** `app/.env.example`, `app/src/api/tmdbClient.js`,
+  `app/src/api/tmdbClient.test.js`, `app/src/services/tmdbMapper.js`,
+  `app/src/services/tmdbMapper.test.js`, `app/src/services/genreService.js`,
+  `app/src/services/movieService.js`, `app/src/services/movieService.test.js`,
+  `README.md` (new "TMDB Setup" section and two updated lines)
+- **Prompt (verbatim):** "yes, lets do that, make sure when doing it to make a file that my API key would go in to read the data and which file it should go in" (following the board task "[M3] TMDB API integration - David").

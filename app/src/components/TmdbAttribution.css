@@ -1,0 +1,20 @@
+/* AI-assisted - see AI-USAGE.md #2 */
+.tmdb-attribution {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem 2rem;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.tmdb-attribution p {
+  margin: 0;
+}
+
+/* Kept small so it is less prominent than the MovieHub branding, as TMDB requires. */
+.tmdb-attribution-logo {
+  height: 14px;
+  width: auto;
+}
