@@ -249,11 +249,12 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
   `app/src/hooks/useMovieDetails.js`, `app/src/hooks/useMovieDetails.test.jsx`,
   `app/src/components/TmdbAttribution.jsx`, `.css`, `.test.jsx`, `app/src/App.test.jsx`,
   `app/src/services/tmdbMapper.js` and its test (poster placeholder)
+- **Later removed:** useMovieDetails.js and its test were deleted on 2026-11-16 because the detail route no longer uses them (see entry #3).
 - **Files (Stage A, data layer):** `app/.env.example`, `app/src/api/tmdbClient.js`,
   `app/src/api/tmdbClient.test.js`, `app/src/services/tmdbMapper.js`,
   `app/src/services/tmdbMapper.test.js`, `app/src/services/genreService.js`,
   `app/src/services/movieService.js`, `app/src/services/movieService.test.js`,
-  `README.md` (new "TMDB Setup" section and two updated lines)
+  `README.md` (new "TMDB Setup" section and, later, a "Quick Start" section replacing the old run instructions)
 - **Prompt (verbatim):** "yes, lets do that, make sure when doing it to make a file that my API key would go in to read the data and which file it should go in" (following the board task "[M3] TMDB API integration - David").
 
 
