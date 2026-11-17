@@ -1,73 +1,231 @@
 [
     {
+        "Id": 1,
         "Title": "The Dark Knight", 
-        "Genres": ["",""], 
-        "Release Date": "07/18/2008", 
-        "Overview": "", 
-        "Actors": ["","","","","","","","","",""]
+        "Poster": "/images/dark-knight.jpg",
+        "Year": 2008,
+        "Genres": ["Action", "Crime", "Drama"], 
+        "Release Date": "2008-07-18", 
+        "Overview": "Batman teams up with Lieutenant Gordon and District Attorney Harvey Dent to dismantle Gotham's organized crime, until a chaotic criminal known as the Joker pushes the city, and Batman himself, to the breaking point.", 
+        "Actors": ["","","","","","","","","",""],
+        "Rating": 8.5,
+        "Popularity": 95,
+        "Runtime": 152
     },
 
     {
+        "Id": 2,
         "Title": "Interstellar", 
-        "Genre": ["",""], 
-        "Release Date": "11/07/2014", 
+        "Poster": "/images/interstellar.jpg",
+        "Year": 2014,
+        "Genres": ["Science Fiction", "Drama", "Adventure"], 
+        "Release Date": "2014-11-07", 
         "Overview": "", 
-        "Actors": ["","","","","","","","","",""]
+        "Actors": ["","","","","","","","","",""],
+        "Rating": 8.4,
+        "Popularity": 92,
+        "Runtime": 169
     },
 
     {
-        "Title": "Oppenheimer", 
-        "Genre": ["",""], 
-        "Release Date": "07/21/2023", 
+        "Id": 3,
+        "Title": "Oppenheimer",
+        "Poster": "/images/oppenheimer.jpg",
+        "Year": 2023,
+        "Genres": ["Drama", "History"], 
+        "Release Date": "2023-07-21", 
         "Overview": "", 
-        "Actors": ["","","","","","","","","",""]
+        "Actors": ["","","","","","","","","",""],
+        "Rating": 8.1,
+        "Popularity": 88,
+        "Runtime": 181
     },
 
     {
+        "Id": 4,
         "Title": "Dune: Part Two", 
-        "Genre": ["",""], 
-        "Release Date": "03/01/2024", 
-        "Overview": "", 
-        "Actors": ["","","","","","","","","",""]
+        "Poster": "/images/dune-part-two.jpg",
+        "Year": 2024,
+        "Genres": ["Science Fiction", "Adventure"], 
+        "Release Date": "2024-03-01", 
+        "Overview": "Paul Atreides joins Chani and the Fremen on the desert planet Arrakis, seeking revenge against those who destroyed his family while trying to prevent a terrible future only he can foresee.", 
+        "Actors": ["","","","","","","","","",""],
+        "Rating": 8.2,
+        "Popularity": 90,
+        "Runtime": 167
     },
 
     {
-        "Title": "Spirited Away", 
-        "Genre": ["",""], 
-        "Release Date": "07/20/2001", 
-        "Overview": "", 
-        "Actors": ["","","","","","","","","",""]
+        "Id": 5,
+        "Title": "Inception",
+        "Poster": "/images/inception.jpg",
+        "Year": 2010,
+        "Genres": ["Action", "Science Fiction", "Thriller"],
+        "Release Date": "2010-07-16",
+        "Overview": "A skilled thief who steals secrets from people's dreams is offered one last job: instead of taking an idea, his team must plant one deep inside a target's mind, layers beneath the surface of reality.",
+        "Rating": 8.4,
+        "Popularity": 89,
+        "Runtime": 148
     },
 
     {
+        "Id": 6,
+        "Title": "Spider-Man: Into the Spider-Verse",
+        "Poster": "/images/spider-verse.jpg",
+        "Year": 2018,
+        "Genres": ["Animation", "Action", "Adventure"],
+        "Release Date": "2018-12-14",
+        "Overview": "Brooklyn teenager Miles Morales gains spider powers and discovers he is not the only Spider-Person, as heroes from other dimensions are pulled into his world.",
+        "Rating": 8.4,
+        "Popularity": 84,
+        "Runtime": 117
+    },
+
+    {
+        "Id": 7,
+        "Title": "Get Out",
+        "Poster": "/images/get-out.jpg",
+        "Year": 2017,
+        "Genres": ["Horror", "Thriller"],
+        "Release Date": "2017-02-24",
+        "Overview": "A young man visits his girlfriend's family for the weekend, but their overly polite welcome slowly gives way to a series of disturbing discoveries he never could have imagined.",
+        "Rating": 7.6,
+        "Popularity": 76,
+        "Runtime": 104
+    },
+
+    {
+        "Id": 8,
+        "Title": "La La Land",
+        "Poster": "/images/la-la-land.jpg",
+        "Year": 2016,
+        "Genres": ["Romance", "Drama", "Comedy"],
+        "Release Date": "2016-12-09",
+        "Overview": "A jazz pianist and an aspiring actress fall in love in Los Angeles while chasing their dreams, but as success comes closer, they are forced to choose between their ambitions and each other.",
+        "Rating": 7.9,
+        "Popularity": 78,
+        "Runtime": 128
+    },
+
+    {
+        "Id": 9,
+        "Title": "Parasite",
+        "Poster": "/images/parasite.jpg",
+        "Year": 2019,
+        "Genres": ["Thriller", "Drama", "Comedy"],
+        "Release Date": "2019-10-11",
+        "Overview": "A struggling family schemes their way into working for a wealthy household, one member at a time, until an unexpected discovery threatens everything they have built.",
+        "Rating": 8.5,
+        "Popularity": 82,
+        "Runtime": 133
+    },
+
+    {
+        "Id": 10,
+        "Title": "Toy Story",
+        "Poster": "/images/toy-story.jpg",
+        "Year": 1995,
+        "Genres": ["Animation", "Comedy", "Adventure"],
+        "Release Date": "1995-11-22",
+        "Overview": "Woody, a pull-string cowboy doll, feels threatened when a flashy new space ranger toy named Buzz Lightyear becomes his owner's new favourite.",
+        "Rating": 8.0,
+        "Popularity": 80,
+        "Runtime": 81
+    },
+
+    {
+        "Id": 11,
+        "Title": "The Grand Budapest Hotel",
+        "Poster": "/images/grand-budapest-hotel.jpg",
+        "Year": 2014,
+        "Genres": ["Comedy", "Drama"],
+        "Release Date": "2014-03-07",
+        "Overview": "A legendary hotel concierge and his loyal lobby boy become entangled in a murder mystery, a stolen painting, and a battle for a family fortune in a fictional European country between the wars.",
+        "Rating": 8.0,
+        "Popularity": 70,
+        "Runtime": 100
+    },
+
+    {
+        "Id": 12,
+        "Title": "A Quiet Place",
+        "Poster": "/images/a-quiet-place.jpg",
+        "Year": 2018,
+        "Genres": ["Horror", "Science Fiction", "Drama"],
+        "Release Date": "2018-04-06",
+        "Overview": "A family survives in silence on an isolated farm, hiding from creatures that hunt by sound, where a single noise could cost them their lives.",
+        "Rating": 7.4,
+        "Popularity": 74,
+        "Runtime": 91
+    },
+
+    {
+        "Id": 13,
+        "Title": "Spirited Away",
+        "Poster": "/images/",
+        "Year": 2001,
+        "Genre": ["Animation",""], 
+        "Release Date": "2001-07-20", 
+        "Overview": "During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches and spirits, and where humans are changed into beasts.", 
+        "Actors": ["","","","","","","","","",""],
+        "Rating": 8.6,
+        "Popularity": 73,
+        "Runtime": 124
+    },
+
+    {
+        "Id": 14,
         "Title": "Howl's Moving Castle", 
-        "Genre": ["",""], 
-        "Release Date": "09/07/2004", 
-        "Overview": "Based on the 1986 novel of the same name (translated in Japan as The Wizard's Howl and the Devil of Fire) by British writer Diana Wynne Jones, the movie is about a young milliner named Sophie, who is transformed into an old woman by a witch, and the wizard Howl.", 
-        "Actors": ["","","","","","","","","",""]
+        "Poster": "/images/",
+        "Year": 2004,
+        "Genre": ["Animation",""], 
+        "Release Date": "2004-09-07", 
+        "Overview": "",
+        "Actors": ["","","","","","","","","",""],
+        "Rating": 8.2,
+        "Popularity": 71,
+        "Runtime": 119
     },
 
     {
+        "Id": 15,
         "Title": "Ponyo", 
-        "Genre": ["",""], 
-        "Release Date": "07/19/2008", 
+        "Poster": "/images/",
+        "Year": 2008,
+        "Genre": ["Animation",""], 
+        "Release Date": "2008-07-19", 
         "Overview": "The film tells the story of Ponyo, a goldfish-like creature who escapes from the ocean and is helped by a five-year-old human boy named Sōsuke, after she is washed ashore while trapped in a glass jar. As they bond with each other, Ponyo desires to become a human girl, against the devastating circumstances brought about by her acquisition and use of magic.", 
-        "Actors": ["","","","","","","","","",""]
+        "Actors": ["","","","","","","","","",""],
+        "Rating": 7.6,
+        "Popularity": 99,
+        "Runtime": 101
     },
 
     {
+        "Id": 16,
         "Title": "My Neighbor Totoro", 
-        "Genre": ["",""], 
-        "Release Date": "04/16/1988", 
+        "Poster": "/images/",
+        "Year": 1988,
+        "Genre": ["Animation",""], 
+        "Release Date": "1988-04-16", 
         "Overview": "The film, which is set Tokorozawa City, Saitama Prefecture, tells the story of a professor's two young daughters (Satsuki and Mei) and their interactions with friendly wood spirits in post-war rural Japan.", 
-        "Actors": ["","","","","","","","","",""]
+        "Actors": ["","","","","","","","","",""],
+        "Rating": 8.1,
+        "Popularity": 94,
+        "Runtime": 86
     },
     
     {
-        "Title": "Shrek", 
-        "Genre": ["",""], 
-        "Release Date": "04/22/2001", 
-        "Overview": "", 
-        "Actors": ["","","","","","","","","",""]
+        "Id": 17,
+        "Title": "Shrek",
+        "Poster": "/images/",
+        "Year": 2001,
+        "Genre": ["Animation", "Fantasy", "Comedy"], 
+        "Release Date": "2001-04-22", 
+        "Overview": "A mean lord exiles fairytale creatures to the swamp of a grumpy ogre, who must go on a quest and rescue a princess for the lord in order to get his land back.",
+        "Actors": ["Mike Myers","Eddie Murphy","Cameron Diaz"],
+        "Rating": 7.9,
+        "Popularity": 93,
+        "Runtime": 90
     }
 ]
