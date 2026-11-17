@@ -15,6 +15,6 @@
 
 /* Kept small so it is less prominent than the MovieHub branding, as TMDB requires. */
 .tmdb-attribution-logo {
-  height: 14px;
+  height: 20px;
   width: auto;
 }
