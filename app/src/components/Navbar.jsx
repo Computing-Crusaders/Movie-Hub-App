@@ -20,8 +20,9 @@ function Navbar({ onBrowse }) {
               <a href="/" onClick={handleBrowseClick}>Browse</a>
             </li>
             <li>
-              <a href="#watchlist">Watchlist</a>
-            </li>
+              <a href="/watchlist">Watchlist</a>
+              </li>
+
           </ul>
 
           <UserMenu />

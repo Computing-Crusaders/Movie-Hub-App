@@ -1,3 +1,5 @@
+import { useAuth } from './hooks/useAuth'
+import { useWatchlist } from './hooks/useWatchlist'
 import { useState } from 'react'
 import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
@@ -11,7 +13,10 @@ import './App.css'
 
 function App() {
   const navigate = useNavigate()
-  const [savedMovies, setSavedMovies] = useState([])
+ 
+  const { user, loading } = useAuth()
+  const [savedMovies, setSavedMovies] = useWatchlist(user?.id, loading)
+ 
   const [searchQuery, setSearchQuery] = useState('')
 
   // AI-assisted - see AI-USAGE.md #2
@@ -94,11 +99,6 @@ function App() {
           />
         )}
       </section>
-
-      <Watchlist
-        movies={savedMovies}
-        onRemove={removeMovie}
-      />
     </>
   )
 
@@ -110,6 +110,16 @@ function App() {
         {/* AI-assisted - see AI-USAGE.md #3 */}
         <Routes>
           <Route path="/" element={browsePage} />
+          <Route
+          path="/watchlist"
+          element={
+             <Watchlist
+              movies={savedMovies}
+              onRemove={removeMovie}
+                  />
+                    }
+                    />
+
           <Route
             path="/movie/:id"
             element={
