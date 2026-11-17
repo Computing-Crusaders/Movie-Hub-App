@@ -291,3 +291,23 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
   kept. `npm test` passes (112 tests) and `npm run lint` is clean. 
   . David's `useMovieDetails.js` is no longer used by `App.jsx` but
   was left in place for him to decide on.
+  ### #4 - M3 Watchlist and Persisted User State
+
+- **Date:** 2026-11-17
+- **Member:** Krisha Kandoi
+- **Tool:** ChatGPT
+- **Files:** `App.jsx`, `App.test.jsx`, `Navbar.jsx`, `useWatchlist.js`, `useWatchlist.test.jsx`
+
+**My Work:**
+- Integrated Watchlist persistence using localStorage.
+- Added the `/watchlist` route and updated navigation.
+- Connected saved movies to individual user accounts.
+- Tested adding, removing, refreshing, and logging back in.
+- Verified that all 115 automated tests passed.
+
+**AI Assistance:**
+- Helped explain React hooks and localStorage.
+- Provided code examples for persistence and automated tests.
+- Assisted with debugging and fixing test errors.
+
+**Result:** Watchlist functionality works with persistent, user-specific saved movies in the browser.

@@ -1,4 +1,5 @@
 // AI-assisted - see AI-USAGE.md #2 (updated for routing in #3)
+import { AuthContext } from './context/authContext.js'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -27,13 +28,22 @@ const dune = {
 }
 
 // App uses routes now, so tests render it inside a router starting at the given URL.
+
 function renderApp(path = '/') {
+  const mockAuth = {
+    user: null,
+    loading: false,
+  }
+
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>
+    <AuthContext.Provider value={mockAuth}>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </AuthContext.Provider>
   )
 }
+
 
 beforeEach(() => {
   vi.clearAllMocks()
