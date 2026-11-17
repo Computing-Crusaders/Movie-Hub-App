@@ -255,3 +255,39 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
   `app/src/services/movieService.js`, `app/src/services/movieService.test.js`,
   `README.md` (new "TMDB Setup" section and two updated lines)
 - **Prompt (verbatim):** "yes, lets do that, make sure when doing it to make a file that my API key would go in to read the data and which file it should go in" (following the board task "[M3] TMDB API integration - David").
+
+
+### #3 - Milestone 3 movie detail route, compact movie cards, and tests
+- **Date:** 2026-11-16
+- **Member:** Mariyam Sohail
+- **Tool / model:** Claude (`claude-opus-5-5`), used through the Claude app
+- **Note on earlier work:** `MovieDetail.jsx`, `MovieCard.jsx`, `MovieGrid.jsx`, and the
+  Milestone 2 `App.jsx` wiring were first generated with Claude during Milestone 2, with
+  verbal approval from the TA. They were not logged at the time, so they are recorded here.
+- **Files:**
+  - New (`app/src/`): `hooks/useMovieById.js`, `components/MovieDetailPage.jsx`,
+    `components/MovieDetailPage.test.jsx`, `components/MovieCard.test.jsx`
+  - Edited (`app/src/`): `components/MovieDetail.jsx` (Back is a route link, no "null min"
+    when runtime is missing), `components/MovieCard.jsx` (title links to `/movie/:id`,
+    square +/✓ watchlist icon button), `components/MovieGrid.jsx` (removed `onSelect`),
+    `main.jsx` (wrapped in `BrowserRouter`), `App.jsx` (routes for `/`, `/movie/:id`, and a
+    not-found page; search and watchlist logic unchanged), `App.test.jsx` (David's tests
+    updated for routing, plus deep-link and not-found tests), `App.css` (compact card grid,
+    icon button, tighter detail page)
+  - `app/package.json` and `app/package-lock.json` (added `react-router-dom`). JSON files
+    cannot hold comments, so they have no marker line.
+- **Prompt (verbatim):** the main prompts that defined the work. Other messages were pasted
+  terminal output, screenshots, and short step-by-step questions.
+  - "ok im here now whats my part lets do it"
+  - "wait before that the ta mentionedwe should icons squares and reduce whitespace as a
+    suggestion do u thinksit too mch wokr or can we just do it"
+  - "yes an maybe he wanted it to appear aquare movie iconms im not sure"
+- **What it produced & what I changed:** The assistant read the existing `App.jsx`,
+  `movieService.js`, `tmdbMapper.js`, `useMovieDetails.js`, and `main.jsx` and built the
+  detail route on top of David's `getMovieDetails` (which already checks `res.ok` and maps
+  TMDB's shape). I added the files, installed `react-router-dom`, and tested locally:
+  clicking a movie opens `/movie/<id>`, refreshing that URL still loads the movie, an
+  invalid id shows an error with Try again, and Back returns to the grid with the search
+  kept. `npm test` passes (112 tests) and `npm run lint` is clean. 
+  . David's `useMovieDetails.js` is no longer used by `App.jsx` but
+  was left in place for him to decide on.
