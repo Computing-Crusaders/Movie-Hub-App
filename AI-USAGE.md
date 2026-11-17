@@ -239,6 +239,9 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
   `App.test.jsx`). Prompt: "instead of having that 'logged in as x' it has a temporary note that
   says something like 'logged in successfully' that disappears after some time and the name of the
   user can be in the top right that shows who's logged in".
+- **Follow-up (2026-11-17):** changed the Watchlist link in `app/src/components/Navbar.jsx` from a plain anchor to a React Router `<Link>` so it doesn't reload the page or 404 on a static host. Prompt: "can i just merge it and you can help me adjust it?" (about Krisha's PR #122).
+
+### #2 - Milestone 3 TMDB API integration (client, mapper, genre helper, tests)
 
 ### #2 - Milestone 3 TMDB API integration (client, mapper, genre helper, tests)
 - **Date:** 2026-11-14
