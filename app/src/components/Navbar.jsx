@@ -1,5 +1,6 @@
 import AuthPanel from './AuthPanel'
 import UserMenu from './UserMenu'
+import { Link } from 'react-router-dom'
 
 function Navbar({ onBrowse }) {
   function handleBrowseClick(event) {
@@ -20,7 +21,7 @@ function Navbar({ onBrowse }) {
               <a href="/" onClick={handleBrowseClick}>Browse</a>
             </li>
             <li>
-              <a href="/watchlist">Watchlist</a>
+              <Link to="/watchlist">Watchlist</Link>
               </li>
 
           </ul>
