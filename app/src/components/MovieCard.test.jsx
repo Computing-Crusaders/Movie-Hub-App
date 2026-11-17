@@ -24,11 +24,10 @@ describe('MovieCard', () => {
   it('shows the poster with alt text, year, and rating', () => {
     renderCard()
     expect(screen.getByRole('img', { name: 'Poster for Dune' })).toBeInTheDocument()
-    expect(screen.getByText('2021')).toBeInTheDocument()
-    expect(screen.getByText('TMDB Rating: 7.8/10')).toBeInTheDocument()
+    expect(screen.getByText(/2021/)).toHaveTextContent('2021 • ★ 7.8/10')
   })
 
-  it('adds the movie to the watchlist', async () => {
+  it('adds the movie to the watchlist with the + button', async () => {
     const onAddToWatchlist = vi.fn()
     renderCard({ onAddToWatchlist, isSaved: false })
 
@@ -36,11 +35,9 @@ describe('MovieCard', () => {
     expect(onAddToWatchlist).toHaveBeenCalledWith(dune)
   })
 
-  it('disables the button once the movie is saved', () => {
+  it('shows a disabled saved button once the movie is in the watchlist', () => {
     renderCard({ onAddToWatchlist: vi.fn(), isSaved: true })
-    const button = screen.getByRole('button', { name: 'Add Dune to watchlist' })
-    expect(button).toBeDisabled()
-    expect(button).toHaveTextContent('Already Saved')
+    expect(screen.getByRole('button', { name: 'Dune is in your watchlist' })).toBeDisabled()
   })
 
   it('hides the watchlist button when no handler is passed', () => {
@@ -50,6 +47,6 @@ describe('MovieCard', () => {
 
   it('says when the year is unknown', () => {
     renderCard({ movie: { ...dune, year: null } })
-    expect(screen.getByText('Year unknown')).toBeInTheDocument()
+    expect(screen.getByText(/Year unknown/)).toBeInTheDocument()
   })
 })
