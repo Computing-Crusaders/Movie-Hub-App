@@ -1,32 +1,40 @@
-function MovieCard({ movie,onSelect, isSaved, onAddToWatchlist }) {
+// AI-assisted - see AI-USAGE.md #3
+import { Link } from "react-router-dom";
+
+function MovieCard({ movie, isSaved, onAddToWatchlist }) {
+  const buttonLabel = isSaved
+    ? `${movie.title} is in your watchlist`
+    : `Add ${movie.title} to watchlist`;
+
   return (
     <article className="movie-card">
-      <img src={movie.poster} alt = {`Poster for ${movie.title}`} />
-
-      <div className = "movie-card-content">
-        <h3>
-          <button
-            type="button"
-            className="movie-card-title"
-            onClick={() => onSelect(movie.id)}
-          >
-            {movie.title}
-          </ button>
-
-        </h3>
-        <p>{movie.year}</p>
-        <p>TMDB Rating: {movie.rating}/10</p>
+      <div className="movie-card-poster">
+        <img src={movie.poster} alt={`Poster for ${movie.title}`} />
 
         {onAddToWatchlist && (
           <button
             type="button"
+            className="watchlist-icon-button"
             onClick={() => onAddToWatchlist(movie)}
             disabled={isSaved}
-            aria-label={`Add ${movie.title} to watchlist`}
+            aria-label={buttonLabel}
+            title={buttonLabel}
           >
-            {isSaved ? 'Already Saved' : 'Add to Watchlist'}
+            <span aria-hidden="true">{isSaved ? "✓" : "+"}</span>
           </button>
         )}
+      </div>
+
+      <div className="movie-card-content">
+        <h3>
+          <Link to={`/movie/${movie.id}`} className="movie-card-title">
+            {movie.title}
+          </Link>
+        </h3>
+        <p className="movie-card-meta">
+          {movie.year ?? "Year unknown"} • <span aria-hidden="true">★ </span>
+          {movie.rating}/10
+        </p>
       </div>
     </article>
   );

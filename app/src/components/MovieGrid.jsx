@@ -1,6 +1,7 @@
+// AI-assisted - see AI-USAGE.md #3
 import MovieCard from "./MovieCard";
 
-function MovieGrid({ movies, onSelect, isSaved, onAddToWatchlist }) {
+function MovieGrid({ movies, isSaved, onAddToWatchlist }) {
   if (movies.length === 0) {
     return <p className="empty-state">No movies to show.</p>;
   }
@@ -11,11 +12,8 @@ function MovieGrid({ movies, onSelect, isSaved, onAddToWatchlist }) {
         <MovieCard
           key={movie.id}
           movie={movie}
-          onSelect={onSelect}
           isSaved={isSaved ? isSaved(movie.id) : false}
           onAddToWatchlist={onAddToWatchlist}
-
-          
         />
       ))}
     </div>
