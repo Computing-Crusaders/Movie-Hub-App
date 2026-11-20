@@ -116,6 +116,32 @@ describe('apiRequest', () => {
     expect(error.message).toMatch(/could not reach the server/i)
   })
 
+  it('marks unreachable and gateway errors as unavailable, but not normal API errors', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
+    expect(await apiRequest('/auth/me').catch((e) => e)).toMatchObject({ unavailable: true })
+
+    mockFetch(new Response('', { status: 502 }))
+    expect(await apiRequest('/auth/me').catch((e) => e)).toMatchObject({ unavailable: true })
+
+    mockFetch(jsonResponse(401, { error: 'Authentication required.' }))
+    expect(await apiRequest('/auth/me').catch((e) => e)).toMatchObject({ unavailable: false })
+  })
+
+  it('treats an HTML answer (a static host with no backend) as unavailable', async () => {
+    mockFetch(
+      new Response('<!doctype html><html></html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      })
+    )
+
+    const error = await apiRequest('/auth/me').catch((e) => e)
+
+    expect(error).toBeInstanceOf(ApiError)
+    expect(error.unavailable).toBe(true)
+    expect(error.message).toMatch(/could not reach the server/i)
+  })
+
   it('lets an aborted request through unchanged', async () => {
     const abortError = new DOMException('Aborted', 'AbortError')
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(abortError))

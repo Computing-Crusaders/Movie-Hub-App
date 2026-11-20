@@ -34,11 +34,10 @@ export async function login(username, password) {
 }
 
 // Used on page load. Returns the logged-in user, or null if there is no valid
-// session. A 401 means the token expired or was revoked, so we forget it.
+// session. A 401 means there is no token or it expired or was revoked, so we forget it.
 // Other errors (such as the server being down) are thrown and the token is kept.
+// The request is made even without a token, so the app learns whether a server exists.
 export async function fetchCurrentUser() {
-  if (!getToken()) return null
-
   try {
     const data = await apiRequest('/auth/me')
     return data.user

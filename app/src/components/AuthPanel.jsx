@@ -8,7 +8,8 @@ import PreferencesForm from './PreferencesForm'
 import './AuthPanel.css'
 
 function AuthPanel() {
-  const { user, loading, notice, announce, login, register } = useAuth()
+  const { user, loading, serverAvailable, retryServerCheck, notice, announce, login, register } =
+    useAuth()
   const [, savePreferences] = usePreferences(user?.id)
 
   const [mode, setMode] = useState('login')
@@ -63,6 +64,22 @@ function AuthPanel() {
   // temporary note shows here.
   if (user) {
     return <div className="auth-panel auth-panel-notice">{noticeRegion}</div>
+  }
+
+  // No MovieHub server (for example the static deployed site): explain instead of showing
+  // forms that cannot work. Browsing, search and the watchlist do not need the server.
+  if (!serverAvailable) {
+    return (
+      <div className="auth-panel auth-unavailable" role="status">
+        <p>
+          Accounts are unavailable right now because the MovieHub server can't be reached.
+          You can still browse, search and use your watchlist.
+        </p>
+        <button type="button" onClick={retryServerCheck}>
+          Try again
+        </button>
+      </div>
+    )
   }
 
   return (

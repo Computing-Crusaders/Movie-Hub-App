@@ -31,11 +31,15 @@ export function clearToken() {
 const SERVER_UNREACHABLE = 'Could not reach the server. Is it running?'
 
 // Every failed request throws one of these, with the server's message when it has one.
+// `unavailable` is true when there is no working MovieHub server behind /api: the
+// request failed, a gateway answered 502/503/504, or a static host answered with its
+// HTML page instead of JSON (the deployed site has no backend).
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, { unavailable = false } = {}) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.unavailable = unavailable
   }
 }
 
@@ -63,7 +67,14 @@ export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
     })
   } catch (error) {
     if (error.name === 'AbortError') throw error
-    throw new ApiError(SERVER_UNREACHABLE, 0)
+    throw new ApiError(SERVER_UNREACHABLE, 0, { unavailable: true })
+  }
+
+  // A static host such as Netlify answers unknown paths with its HTML page (often with
+  // status 200 because of the SPA redirect). The real API only ever answers with JSON.
+  const contentType = response.headers.get('content-type') || ''
+  if (contentType.includes('text/html')) {
+    throw new ApiError(SERVER_UNREACHABLE, response.status, { unavailable: true })
   }
 
   if (response.status === 204) {
@@ -80,7 +91,7 @@ export async function apiRequest(path, { method = 'GET', body, signal } = {}) {
   // When the backend is down, the Vite dev proxy answers with a 502 instead of
   // failing the request, so gateway errors also mean "server unreachable".
   if ([502, 503, 504].includes(response.status)) {
-    throw new ApiError(SERVER_UNREACHABLE, response.status)
+    throw new ApiError(SERVER_UNREACHABLE, response.status, { unavailable: true })
   }
 
   if (!response.ok) {
