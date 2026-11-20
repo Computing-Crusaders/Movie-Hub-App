@@ -127,7 +127,7 @@ Follow these steps in order to run MovieHub on your own computer. You need **two
 ### 2. Clone the repository
 
 ```bash
-git clone https://github.com/Web-Dev-Group-2026/web-dev-project.git
+git clone https://github.com/Computing-Crusaders/web-dev-project.git
 cd web-dev-project
 ```
 
