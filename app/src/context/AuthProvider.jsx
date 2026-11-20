@@ -8,6 +8,10 @@ export const NOTICE_DURATION_MS = 4000
 
 function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
+  // False when there is no reachable MovieHub server (for example on the static deployed site).
+  const [serverAvailable, setServerAvailable] = useState(true)
+  // Bumped by retryServerCheck() to run the page-load check again.
+  const [checkAttempt, setCheckAttempt] = useState(0)
   // True until we have checked whether a saved session token is still valid.
   const [loading, setLoading] = useState(true)
 
@@ -35,10 +39,13 @@ function AuthProvider({ children }) {
     authService
       .fetchCurrentUser()
       .then((restoredUser) => {
-        if (!cancelled) setUser(restoredUser)
+        if (cancelled) return
+        setUser(restoredUser)
+        setServerAvailable(true)
       })
-      .catch(() => {
+      .catch((error) => {
         // Server unreachable: stay logged out for now, keep the token for next time.
+        if (!cancelled && error?.unavailable) setServerAvailable(false)
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -47,6 +54,12 @@ function AuthProvider({ children }) {
     return () => {
       cancelled = true
     }
+  }, [checkAttempt])
+
+  // Used by the "Try again" button when accounts are unavailable.
+  const retryServerCheck = useCallback(() => {
+    setLoading(true)
+    setCheckAttempt((current) => current + 1)
   }, [])
 
   // register and login throw an ApiError on failure so the forms can show the message.
@@ -72,8 +85,18 @@ function AuthProvider({ children }) {
   }, [announce])
 
   const value = useMemo(
-    () => ({ user, loading, notice, announce, register, login, logout }),
-    [user, loading, notice, announce, register, login, logout]
+    () => ({
+      user,
+      loading,
+      serverAvailable,
+      retryServerCheck,
+      notice,
+      announce,
+      register,
+      login,
+      logout,
+    }),
+    [user, loading, serverAvailable, retryServerCheck, notice, announce, register, login, logout]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

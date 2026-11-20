@@ -241,6 +241,8 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
   user can be in the top right that shows who's logged in".
 - **Follow-up (2026-11-17):** changed the Watchlist link in `app/src/components/Navbar.jsx` from a plain anchor to a React Router `<Link>` so it doesn't reload the page or 404 on a static host. Prompt: "can i just merge it and you can help me adjust it?" (about Krisha's PR #122).
 
+- **Follow-up (2026-11-20):** accounts now fail gracefully when there is no backend (for example on a static deployed site). `apiRequest` marks unreachable, gateway and HTML answers as `unavailable`; `AuthProvider` checks the server on page load and exposes `serverAvailable` and `retryServerCheck`; `AuthPanel` shows "Accounts are unavailable right now..." with a Try again button instead of login forms that cannot work. Files: `app/src/api/client.js`, `app/src/api/client.test.js`, `app/src/services/authService.js`, `app/src/services/authService.test.js`, `app/src/context/AuthProvider.jsx`, `app/src/context/authContext.js`, `app/src/hooks/useAuth.js`, `app/src/components/AuthPanel.jsx`, `app/src/components/AuthPanel.css`, `app/src/components/AuthPanel.test.jsx`. Prompt: "what should i do immediately right now? The cleanup PR and the message in the login panel when the server cant be reached."
+
 ### #2 - Milestone 3 TMDB API integration (client, mapper, genre helper, tests)
 
 ### #2 - Milestone 3 TMDB API integration (client, mapper, genre helper, tests)

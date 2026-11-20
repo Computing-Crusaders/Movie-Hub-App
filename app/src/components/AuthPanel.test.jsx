@@ -2,6 +2,7 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { ApiError } from '../api/client.js'
 import AuthProvider, { NOTICE_DURATION_MS } from '../context/AuthProvider'
 import * as authService from '../services/authService.js'
 import AuthPanel from './AuthPanel'
@@ -155,5 +156,30 @@ describe('AuthPanel', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('explains that accounts are unavailable when there is no server, and can retry', async () => {
+    authService.fetchCurrentUser.mockRejectedValueOnce(
+      new ApiError('Could not reach the server. Is it running?', 0, { unavailable: true })
+    )
+    renderPanel()
+
+    expect(await screen.findByText(/accounts are unavailable/i)).toBeInTheDocument()
+    expect(screen.getByText(/you can still browse, search and use your watchlist/i)).toBeInTheDocument()
+    expect(screen.queryByLabelText('Username')).not.toBeInTheDocument()
+
+    authService.fetchCurrentUser.mockResolvedValueOnce(null)
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
+
+    expect(await screen.findByLabelText('Username')).toBeInTheDocument()
+    expect(screen.queryByText(/accounts are unavailable/i)).not.toBeInTheDocument()
+  })
+
+  it('does not show the unavailable message for other startup errors', async () => {
+    authService.fetchCurrentUser.mockRejectedValueOnce(new Error('something else'))
+    renderPanel()
+
+    expect(await screen.findByLabelText('Username')).toBeInTheDocument()
+    expect(screen.queryByText(/accounts are unavailable/i)).not.toBeInTheDocument()
   })
 })

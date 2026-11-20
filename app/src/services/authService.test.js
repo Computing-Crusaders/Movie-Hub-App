@@ -57,11 +57,25 @@ describe('register and login', () => {
 })
 
 describe('fetchCurrentUser', () => {
-  it('returns null without calling the server when there is no token', async () => {
-    const fetchMock = mockFetch(200, {})
+  it('returns null when there is no token (the server answers 401)', async () => {
+    const fetchMock = mockFetch(401, { error: 'Authentication required.' })
 
     expect(await fetchCurrentUser()).toBeNull()
-    expect(fetchMock).not.toHaveBeenCalled()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('reports the server as unavailable when a static host answers with HTML', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response('<!doctype html><html></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        })
+      )
+    )
+
+    await expect(fetchCurrentUser()).rejects.toMatchObject({ unavailable: true })
   })
 
   it('returns the user for a valid token', async () => {
