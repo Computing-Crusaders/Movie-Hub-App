@@ -1,6 +1,7 @@
 import AuthPanel from './AuthPanel'
 import UserMenu from './UserMenu'
 import { Link } from 'react-router-dom'
+import Logo from './Logo'
 
 function Navbar({ onBrowse }) {
   function handleBrowseClick(event) {
@@ -12,7 +13,7 @@ function Navbar({ onBrowse }) {
     <header className="site-header">
       <nav className="navbar" aria-label="Main navigation">
         <a href="/" className="brand" onClick={handleBrowseClick}>
-          MovieHub
+          <Logo />
         </a>
 
         <div className="navbar-end">

@@ -1,3 +1,5 @@
+import './SearchBar.css'
+
 function SearchBar({ searchQuery, onSearchChange }) {
   function handleSearchChange(event) {
     onSearchChange(event.target.value)
