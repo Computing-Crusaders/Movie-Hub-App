@@ -10,6 +10,7 @@ import Watchlist from './components/Watchlist'
 import TmdbAttribution from './components/TmdbAttribution'
 import { useMovies } from './hooks/useMovies'
 import './App.css'
+import Hero from './components/Hero'
 
 function App() {
   const navigate = useNavigate()
@@ -44,9 +45,7 @@ function App() {
 
   const browsePage = (
     <>
-      <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
-        MovieHub
-      </h1>
+      <Hero />
 
       <SearchBar
         searchQuery={searchQuery}

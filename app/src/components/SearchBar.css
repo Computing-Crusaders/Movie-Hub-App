@@ -1,0 +1,35 @@
+/* AI-assisted - see AI-USAGE.md #5 */
+.search-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 1rem 1rem;
+}
+
+.search-section label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-h, #f3f4f6);
+}
+
+.search-section input[type='search'] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: #f3f4f6;
+  background: #1c1c1c;
+  border: 1px solid #555;
+  border-radius: 0.5rem;
+}
+
+.search-section input[type='search']::placeholder {
+  color: #9ca3af;
+}
+
+.search-section input[type='search']:focus-visible {
+  outline: 3px solid #c084fc;
+  outline-offset: 2px;
+}

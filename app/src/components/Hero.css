@@ -1,0 +1,72 @@
+/* AI-assisted - see AI-USAGE.md #5 */
+/* Uses its own "home-hero" class names: the older ".hero" rules in App.css come from the
+   Vite starter template and are also used by the watchlist page. */
+.home-hero {
+  margin: 1.5rem 1rem 1rem;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 3rem);
+  border: 1px solid #333;
+  border-radius: 1rem;
+  text-align: center;
+  color: #e5e7eb;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(192, 132, 252, 0.35), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.35), transparent 50%),
+    #1c1c1c;
+}
+
+.home-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.home-hero p {
+  max-width: 36rem;
+  margin: 0 auto 1.5rem;
+  color: #d1d5db;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.home-hero-primary,
+.home-hero-secondary {
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid #c084fc;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.home-hero-primary {
+  background: #c084fc;
+  color: #16171d;
+}
+
+.home-hero-secondary {
+  background: transparent;
+  color: #f3f4f6;
+}
+
+.home-hero-primary:hover {
+  background: #d8b4fe;
+}
+
+.home-hero-secondary:hover {
+  background: rgba(192, 132, 252, 0.2);
+}
+
+.home-hero-primary:focus-visible,
+.home-hero-secondary:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}

@@ -316,3 +316,23 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - Assisted with debugging and fixing test errors.
 
 **Result:** Watchlist functionality works with persistent, user-specific saved movies in the browser.
+
+### #5 - M3 Hero Section, Logo and Favicon
+
+- **Date:** 2026-11-21
+- **Member:** David
+- **Tool:** Claude
+- **Files:** `Hero.jsx`, `Hero.css`, `Hero.test.jsx`, `Logo.jsx`, `Logo.css`, `public/favicon.svg`, `index.html`, `Navbar.jsx`, `App.jsx`, `SearchBar.jsx`, `SearchBar.css`, `index.css`
+
+**My Work:**
+- Asked for a landing hero (as the TA requested), a site logo and a favicon, and picked the logo style.
+- Reviewed the result in the browser and ran lint, tests and build.
+
+**AI Assistance:**
+- Wrote an original hero component with the page's single visible `<h1>`, a button that focuses the search box and a link to the watchlist.
+- Wrote an original SVG film-frame logo used in the navbar and as the favicon, replaced the default page title, and added two tests.
+- Used `home-hero` class names so the older template `.hero` styles used by the watchlist page are not affected.
+- Styled the search bar and removed the starter template's side border.
+- Widened the page layout (#root width) to use the side whitespace better." The index.css change is now both the removed border and the wider column.
+
+**Result:** Home page has a hero banner, logo and favicon. `npm test` passes (122 tests) and `npm run lint` and `npm run build` succeed.

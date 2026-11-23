@@ -1,0 +1,10 @@
+/* AI-assisted - see AI-USAGE.md #5 */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-mark {
+  flex: none;
+}
