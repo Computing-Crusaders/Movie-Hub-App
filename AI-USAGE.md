@@ -366,3 +366,27 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - Listed README lines that were out of date (Live Demo placement, Milestone 3 section, Milestone Tags table, review wording, Future Work).
 
 **Result:** The frontend is live at https://moviehub-csci3230u.netlify.app, and the README documents it.
+
+### #7 - M3 Genre Filter and Sort (TMDB discover, search filtering, dropdowns)
+
+- **Date:** 2026-11-23
+- **Member:** David Zajac
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/src/components/FilterBar.jsx`, `app/src/components/FilterBar.css`, `app/src/hooks/useGenres.js`, `app/src/services/sortOptions.js`, `app/src/services/movieService.js`, `app/src/services/genreService.js`, `app/src/hooks/useMovies.js`, `app/src/App.jsx`, and their tests
+
+**My Work:**
+- Found that the genre filter and sort (issue #31) had no branch or commits and the TA had named them as missing, so I built a version as a backup and told the group before opening the PR.
+- Chose the design: a genre dropdown and a sort dropdown under the search box, working together with search.
+- Zipped the project and sent it to Claude, then ran the tests, lint and build and tested the dropdowns in the browser against live TMDB data.
+
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I asked what I could start with this morning, since nobody in the group had responded.
+- (Summarized; exact wording not kept) I agreed to build the genre filter and sort myself and sent a zip of `main-check`.
+
+**AI Assistance:**
+- Wrote a `FilterBar` component with accessible labeled dropdowns, and a `useGenres` hook that loads TMDB's genre list and falls back to "All genres" if it fails.
+- Added `discoverMovies` (TMDB `/discover/movie` with `with_genres` and `sort_by`), with a minimum vote count for rating sorts and a release-date cap for newest.
+- Search results are filtered by genre and sorted in the browser, because TMDB's search endpoint cannot do either.
+- Updated `useMovies` so genre and sort are part of the request key (stale requests are still aborted) and added tests for the service, hook and App.
+
+**Result:** The home page can browse by genre and sort, and both work together with search. `npm test` passes (135 tests) and `npm run lint` and `npm run build` succeed.

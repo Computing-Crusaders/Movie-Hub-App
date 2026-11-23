@@ -17,6 +17,12 @@ export async function getGenreMap({ signal } = {}) {
   return cachedGenres
 }
 
+// Resolves to [{ id, name }] in TMDB's order, for the genre dropdown.
+export async function getGenres({ signal } = {}) {
+  const map = await getGenreMap({ signal })
+  return [...map].map(([id, name]) => ({ id, name }))
+}
+
 export function resetGenreCache() {
   cachedGenres = null
 }

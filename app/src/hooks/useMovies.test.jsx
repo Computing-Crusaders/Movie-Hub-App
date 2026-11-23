@@ -2,11 +2,12 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useMovies } from './useMovies.js'
-import { getPopularMovies, searchMovies } from '../services/movieService.js'
+import { discoverMovies, getPopularMovies, searchMovies } from '../services/movieService.js'
 
 vi.mock('../services/movieService.js', () => ({
   getPopularMovies: vi.fn(),
   searchMovies: vi.fn(),
+  discoverMovies: vi.fn(),
 }))
 
 const movie = (id, title) => ({ id, title })
@@ -88,5 +89,31 @@ describe('useMovies', () => {
     const { result } = renderHook(() => useMovies('', options))
     await new Promise((resolve) => setTimeout(resolve, 20))
     expect(result.current.status).toBe('loading')
+  })
+
+  // AI-assisted - see AI-USAGE.md #7
+  it('uses discover when a genre or sort is chosen and there is no query', async () => {
+    getPopularMovies.mockResolvedValue([movie(1, 'A')])
+    discoverMovies.mockResolvedValue([movie(5, 'Drama film')])
+    const { result, rerender } = renderHook(
+      ({ genreId, sort }) => useMovies('', { ...options, genreId, sort }),
+      { initialProps: { genreId: '', sort: 'default' } },
+    )
+    await waitFor(() => expect(result.current.status).toBe('success'))
+    expect(discoverMovies).not.toHaveBeenCalled()
+
+    rerender({ genreId: '18', sort: 'rating' })
+    await waitFor(() => expect(result.current.movies).toEqual([movie(5, 'Drama film')]))
+    expect(discoverMovies.mock.calls[0][0]).toMatchObject({ genreId: '18', sort: 'rating' })
+  })
+
+  it('passes genre and sort to search when there is a query', async () => {
+    searchMovies.mockResolvedValue([movie(9, 'Dune')])
+    const { result } = renderHook(() =>
+      useMovies('dune', { ...options, genreId: '878', sort: 'title' }),
+    )
+    await waitFor(() => expect(result.current.status).toBe('success'))
+    expect(searchMovies.mock.calls[0][1]).toMatchObject({ genreId: '878', sort: 'title' })
+    expect(discoverMovies).not.toHaveBeenCalled()
   })
 })
