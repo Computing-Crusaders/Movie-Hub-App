@@ -244,8 +244,6 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - **Follow-up (2026-11-20):** accounts now fail gracefully when there is no backend (for example on a static deployed site). `apiRequest` marks unreachable, gateway and HTML answers as `unavailable`; `AuthProvider` checks the server on page load and exposes `serverAvailable` and `retryServerCheck`; `AuthPanel` shows "Accounts are unavailable right now..." with a Try again button instead of login forms that cannot work. Files: `app/src/api/client.js`, `app/src/api/client.test.js`, `app/src/services/authService.js`, `app/src/services/authService.test.js`, `app/src/context/AuthProvider.jsx`, `app/src/context/authContext.js`, `app/src/hooks/useAuth.js`, `app/src/components/AuthPanel.jsx`, `app/src/components/AuthPanel.css`, `app/src/components/AuthPanel.test.jsx`. Prompt: "what should i do immediately right now? The cleanup PR and the message in the login panel when the server cant be reached."
 
 ### #2 - Milestone 3 TMDB API integration (client, mapper, genre helper, tests)
-
-### #2 - Milestone 3 TMDB API integration (client, mapper, genre helper, tests)
 - **Date:** 2026-11-14
 - **Member:** David Zajac
 - **Tool / model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
@@ -260,7 +258,7 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
   `app/src/services/movieService.js`, `app/src/services/movieService.test.js`,
   `README.md` (new "TMDB Setup" section and two updated lines)
 - **Prompt (verbatim):** "yes, lets do that, make sure when doing it to make a file that my API key would go in to read the data and which file it should go in" (following the board task "[M3] TMDB API integration - David").
-
+- **Follow-up prompts (summarized; exact wording not kept):** I told the assistant the movies loaded correctly (starting "seems to load movies correctly") and attached my current `App.jsx`, asking it to fix the double page heading; I asked whether the README instructions were sufficient for a teammate to set up the project (starting "do you believe the instructions are sufficient in the README"); and I said yes to adding the suggested instructions to the README Quick Start section (starting "yes, can you add that for me").
 
 ### #3 - Milestone 3 movie detail route, compact movie cards, and tests
 - **Date:** 2026-11-16
@@ -320,19 +318,51 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 ### #5 - M3 Hero Section, Logo and Favicon
 
 - **Date:** 2026-11-21
-- **Member:** David
-- **Tool:** Claude
+- **Member:** David Zajac
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
 - **Files:** `Hero.jsx`, `Hero.css`, `Hero.test.jsx`, `Logo.jsx`, `Logo.css`, `public/favicon.svg`, `index.html`, `Navbar.jsx`, `App.jsx`, `SearchBar.jsx`, `SearchBar.css`, `index.css`
 
 **My Work:**
 - Asked for a landing hero (as the TA requested), a site logo and a favicon, and picked the logo style.
 - Reviewed the result in the browser and ran lint, tests and build.
 
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I said there were a number of things missing from the project board (starting "i feel like there are a number of things missing from this board"), pasted my group notes, the TA feedback and group messages, and said the TA also wanted a hero page like the attached `hero.png`. I then asked whether to message the group first or create the issue on the board.
+- "what can i do right now before their response"
+- "i like the primary long blue" (logo choice)
+- "okay, i think we can do these two small things in the same commit" (search bar styling and the side border)
+- "one thing he mentioned was using the whitespace wisely so maybe remove the side lines a little?"
+
 **AI Assistance:**
 - Wrote an original hero component with the page's single visible `<h1>`, a button that focuses the search box and a link to the watchlist.
 - Wrote an original SVG film-frame logo used in the navbar and as the favicon, replaced the default page title, and added two tests.
 - Used `home-hero` class names so the older template `.hero` styles used by the watchlist page are not affected.
 - Styled the search bar and removed the starter template's side border.
-- Widened the page layout (#root width) to use the side whitespace better." The index.css change is now both the removed border and the wider column.
+- Widened the page layout (`#root` width in `index.css`) to use the side whitespace better. The `index.css` change is both the removed side border and the wider column.
 
 **Result:** Home page has a hero banner, logo and favicon. `npm test` passes (122 tests) and `npm run lint` and `npm run build` succeed.
+
+### #6 - M3 Deployment (Netlify redirects and manual deploy) and README final pass
+
+- **Date:** 2026-11-22
+- **Member:** David Zajac
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/public/_redirects` (a one-line file, so no marker), `README.md`
+
+**My Work:**
+- Asked how to deploy the frontend, then created the Netlify site and uploaded the built `app/dist` folder myself.
+- Checked the live site and made it public.
+- Reviewed and applied the README changes.
+
+**Prompts (verbatim):**
+- "now how do i set up a netlify site?"
+- "do i create in app or in root?"
+- "here is the README, what lines still need fixing and is reviews and social features really not possible, i feel like that was a thing he mentioned and we mentioned and he said that that would be a good feature add or could that be a milestone 4 add?"
+
+**AI Assistance:**
+- Explained how to host the frontend on Netlify.
+- Wrote the `/* /index.html 200` rule so `/movie/:id` and `/watchlist` survive a refresh.
+- Explained that Netlify's free plan will not build a private organization repo, so the site is deployed by uploading `app/dist`.
+- Listed README lines that were out of date (Live Demo placement, Milestone 3 section, Milestone Tags table, review wording, Future Work).
+
+**Result:** The frontend is live at https://moviehub-csci3230u.netlify.app, and the README documents it.

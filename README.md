@@ -4,6 +4,12 @@ MovieHub is a movie discovery and tracking web application developed for **CSCI 
 
 The project is being developed incrementally across multiple course milestones. MovieHub is designed to allow users to browse movies, search and filter results, view movie details, maintain a watchlist, and submit personal ratings or reviews.
 
+## Live Demo
+
+https://moviehub-csci3230u.netlify.app
+
+The live site is the frontend only. Browsing, searching, movie details and the watchlist work. Accounts need the backend server, which runs locally (see Quick Start), so the login panel shows an "accounts unavailable" message online.
+
 ## Team
 
 - David Zajac
@@ -14,7 +20,7 @@ The project is being developed incrementally across multiple course milestones. 
 
 ## Features
 
-The planned application includes:
+The application includes:
 
 - Browse a collection of movies
 - Search movies by title
@@ -80,7 +86,7 @@ m1
 
 Milestone 2 rebuilds the static prototype as a **Vite + React single-page application**.
 
-The React version includes or will include:
+The React version includes:
 
 - Reusable React components
 - Props
@@ -98,6 +104,23 @@ The React version includes or will include:
 - Accessibility considerations
 
 Each member is responsible for visible progress on their assigned vertical slice, with contributions reflected in the Git history.
+
+### Milestone 3 — API/Data Source
+
+Milestone 3 connects MovieHub to a real data source, adds accounts, and deploys the app.
+
+It includes:
+
+- Live movie data from TMDB (popular movies and search) with loading, error, and empty states
+- React Router routes (`/`, `/movie/:id`, `/watchlist`)
+- Watchlist saved per user in the browser
+- A small Node.js + Express + SQLite backend for accounts (hashed passwords, session tokens)
+- Login and create-account forms and a user menu
+- A hero landing section, logo, and favicon
+- A live frontend deployment (see [Live Demo](#live-demo))
+- Automated frontend and backend tests
+
+The graded Milestone 3 version is identified by the Git tag `m3`.
 
 ## Feature Ownership
 
@@ -130,8 +153,6 @@ Follow these steps in order to run MovieHub on your own computer. You need **two
 git clone https://github.com/Computing-Crusaders/web-dev-project.git
 cd web-dev-project
 ```
-
-Until the Milestone 3 pull request is merged, also switch to its branch: `git checkout m3-backend-auth`.
 
 ### 3. Get your own TMDB API key
 
@@ -186,7 +207,8 @@ Open <http://localhost:5173>. Popular movies should load with posters.
 | Feature | Needs |
 | --- | --- |
 | Browsing, search and movie details | Your TMDB key (frontend only) |
-| Login, create account, reviews | The backend running in Terminal 1 (no key needed) |
+| Login and create account | The backend running in Terminal 1 (no key needed) |
+| Ratings and reviews | Nothing extra (saved in your browser) |
 
 ### If something looks wrong
 
@@ -202,7 +224,7 @@ More detail: [TMDB Setup](#tmdb-setup-live-movie-data) and [Backend and Accounts
 
 <!-- AI-assisted - see AI-USAGE.md #1 -->
 
-MovieHub has a small custom backend for accounts and shared reviews. It lives in `server/` and is built with **Node.js + Express** and **SQLite**. The React/Vite app in `app/` talks to it through `/api`. Movie data comes from TMDB, not from this backend (see TMDB Setup).
+MovieHub has a small custom backend for accounts. It lives in `server/` and is built with **Node.js + Express** and **SQLite**. The React/Vite app in `app/` talks to it through `/api`. Movie data comes from TMDB, not from this backend (see TMDB Setup).
 
 ### Requirements
 
@@ -231,7 +253,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. During development Vite forwards every `/api` request to the backend on port 3001, so the backend must be running for login, account creation, and reviews to work. This proxy only applies to `npm run dev`; it is not a deployment setup.
+Open <http://localhost:5173>. During development Vite forwards every `/api` request to the backend on port 3001, so the backend must be running for login and account creation to work. This proxy only applies to `npm run dev`; it is not a deployment setup.
 
 ### Configuration
 
@@ -263,7 +285,7 @@ Rules enforced by the server:
 - Usernames are 3-30 characters and unique (case-insensitive). Passwords are 8-128 characters.
 - A review has an integer rating from 1 to 5 and optional text of up to 500 characters. Each user has at most one review per movie, and can only change or delete their own.
 
-The review endpoints and `app/src/services/reviewService.js` are ready to use. The review form itself is a separate feature slice and still works as it did before.
+The review endpoints and `app/src/services/reviewService.js` are available for a future shared-reviews feature. The app's review form currently saves to the browser (`localStorage`).
 
 ### How accounts are kept safe
 
@@ -340,10 +362,18 @@ Current/planned milestone tags include:
 | --- | --- |
 | Milestone 1 — Proposal and Static Prototype | `m1` |
 | Milestone 2 — React Foundation | `m2` |
+| Milestone 3 — API/Data Source | `m3` |
 
 The `m1` tag identifies the submitted Milestone 1 version.
 
-The `m2` tag will identify the final graded Milestone 2 version once that milestone is complete.
+The `m2` tag identifies the submitted Milestone 2 version.
+
+The `m3` tag will identify the final graded Milestone 3 version once that milestone is complete.
+
+## Future Work
+
+- **Shared reviews across users.** The backend already has review endpoints, but showing other users' reviews on the live site needs the backend hosted separately. The deployed site is frontend-only, so ratings and reviews are saved in each person's own browser for now.
+- Hosting the backend so accounts work on the live site.
 
 ## AI Usage
 
