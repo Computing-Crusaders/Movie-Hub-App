@@ -366,3 +366,27 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - Listed README lines that were out of date (Live Demo placement, Milestone 3 section, Milestone Tags table, review wording, Future Work).
 
 **Result:** The frontend is live at https://moviehub-csci3230u.netlify.app, and the README documents it.
+
+### #9 - M3 Separate login page and navbar Log in / Sign up buttons (UI polish, #118)
+
+- **Date:** 2026-11-24
+- **Member:** David Zajac
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/src/components/LoginPage.jsx`, `app/src/components/LoginPage.css`, `app/src/components/AuthNotice.jsx`, `app/src/components/Navbar.jsx`, `app/src/components/Navbar.css`, `app/src/components/AuthPanel.jsx` (two small props), `app/src/App.jsx` (one route), `app/src/App.test.jsx` (one mock line), and tests `LoginPage.test.jsx`, `Navbar.test.jsx`
+
+**My Work:**
+- Chose the design from the TA's M2 feedback ("each page separate: login/create, search, watchlist"): keep the home page as the first page, add Log in and Sign up buttons to the navbar that open a separate login page.
+- Decided against a login-first page, because the live Netlify site has no backend and accounts are unavailable there.
+- Tested a real sign-up, login, refresh, logout and a wrong password against the local server.
+
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I asked for the login/signup form to be a separate page, possibly shown first, then decided the home page should stay first and the navbar should have Log in / Sign up buttons that open the separate page.
+
+**AI Assistance:**
+- Added a `/login` route and `LoginPage`. `/login?mode=create` opens the create-account tab, and the page has a "Continue browsing without an account" link.
+- Added Log in and Sign up buttons to the navbar (hidden while logged in or while the session is being checked).
+- Moved the login panel out of the header on every page. Added `AuthNotice` so the short "Logged in" / "Logged out" notes still show on every page.
+- `AuthPanel` got optional `initialMode`, `onFinished` and `showNotice` props. Existing behavior is unchanged.
+- Wrote tests for the login page and navbar buttons.
+
+**Result:** The login and create-account forms are on their own page, the "Accounts are unavailable" message no longer shows at the top of every page, and the home page is unchanged. `npm test` passes, and `npm run lint` and `npm run build` succeed.
