@@ -2,10 +2,19 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import ReviewForm from "./ReviewForm";
+import SavedReview from "./SavedReview";
 
 const PREVIEW_LENGTH = 150;
 
-function MovieDetail({ movie, onAdd, onRemove, isSaved }) {
+function MovieDetail({
+  movie,
+  onAdd,
+  onRemove,
+  isSaved,
+  savedReview = null,
+  onSaveReview,
+  reviewsLoading = false,
+}) {
   const [showFullOverview, setShowFullOverview] = useState(false);
 
   if (!movie) {
@@ -69,7 +78,18 @@ function MovieDetail({ movie, onAdd, onRemove, isSaved }) {
             </button>
           )}
 
-          <ReviewForm key={movie.id} movieId={movie.id} />
+          {/* Wait for the login check so a logged-in user's review isn't shown as a guest's */}
+          {!reviewsLoading && (
+            <>
+              <SavedReview review={savedReview} />
+              <ReviewForm
+                key={movie.id}
+                movieId={movie.id}
+                savedReview={savedReview}
+                onSave={onSaveReview}
+              />
+            </>
+          )}
         </div>
       </section>
     </>

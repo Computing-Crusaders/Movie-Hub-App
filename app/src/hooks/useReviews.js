@@ -1,5 +1,5 @@
 // AI-assisted - see AI-USAGE.md
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { isValidReview } from '../utils/reviewValidation'
 
 const STORAGE_PREFIX = 'moviehub-reviews-'
@@ -19,16 +19,25 @@ function isStoredEntry(entry) {
   )
 }
 
+// Never throws: blocked storage or corrupted JSON just means "no saved reviews".
 function loadReviews(userId) {
-  const saved = JSON.parse(localStorage.getItem(reviewsStorageKey(userId)) || '{}')
-  const reviews = {}
+  let saved
+  try {
+    saved = JSON.parse(localStorage.getItem(reviewsStorageKey(userId)) || '{}')
+  } catch {
+    return {}
+  }
 
+  if (typeof saved !== 'object' || saved === null || Array.isArray(saved)) {
+    return {}
+  }
+
+  const reviews = {}
   for (const [movieId, entry] of Object.entries(saved)) {
     if (isStoredEntry(entry)) {
       reviews[movieId] = entry
     }
   }
-
   return reviews
 }
 
@@ -41,34 +50,31 @@ function storeReviews(userId, reviews) {
   }
 }
 
+// Returns [reviews, saveReview]. `reviews` maps movie id -> { rating, review }
+// for the given user (or for guests when userId is null/undefined).
 export function useReviews(userId) {
   const owner = userId ?? GUEST
   const [loaded, setLoaded] = useState(() => ({
     owner,
-    reviews: loadReviews(owner)
+    reviews: loadReviews(owner),
   }))
 
-  useEffect(() => {
-    setLoaded({
-      owner,
-      reviews: loadReviews(owner)
-    })
-  }, [owner])
+  // When the user changes (login/logout), reload during render instead of in an effect
+  let current = loaded
+  if (loaded.owner !== owner) {
+    current = { owner, reviews: loadReviews(owner) }
+    setLoaded(current)
+  }
 
   const saveReview = useCallback(
     (movieId, { rating, review }) => {
       const entry = {
         rating: Number(rating),
-        review: String(review ?? '').trim()
+        review: String(review ?? '').trim(),
       }
-
       if (!isValidReview(entry)) return false
 
-      const next = {
-        ...loadReviews(owner),
-        [String(movieId)]: entry
-      }
-
+      const next = { ...loadReviews(owner), [String(movieId)]: entry }
       if (!storeReviews(owner, next)) return false
 
       setLoaded({ owner, reviews: next })
@@ -77,5 +83,5 @@ export function useReviews(userId) {
     [owner]
   )
 
-  return [loaded.owner === owner ? loaded.reviews : {}, saveReview]
+  return [current.reviews, saveReview]
 }
