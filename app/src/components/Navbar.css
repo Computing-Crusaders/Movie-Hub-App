@@ -1,0 +1,45 @@
+/* AI-assisted - see AI-USAGE.md #9 */
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auth-link {
+  white-space: nowrap;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.5rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.auth-link-primary {
+  border-color: #7c3aed;
+  background: #7c3aed;
+}
+
+.auth-link-primary:hover {
+  background: #6d28d9;
+}
+
+.auth-link:focus-visible {
+  outline: 3px solid #c084fc;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .auth-links {
+    gap: 0.35rem;
+  }
+
+  .auth-link {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.9rem;
+  }
+}

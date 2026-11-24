@@ -7,12 +7,16 @@ import LoginForm from './LoginForm'
 import PreferencesForm from './PreferencesForm'
 import './AuthPanel.css'
 
-function AuthPanel() {
+// AI-assisted - see AI-USAGE.md #9
+// `initialMode` picks the first tab ('login' or 'create'). `onFinished` runs after a successful
+// login or after onboarding is saved (the login page uses it to go back to the movies).
+// `showNotice` is false on the login page, where the navbar already shows the notice.
+function AuthPanel({ initialMode = 'login', onFinished, showNotice = true }) {
   const { user, loading, serverAvailable, retryServerCheck, notice, announce, login, register } =
     useAuth()
   const [, savePreferences] = usePreferences(user?.id)
 
-  const [mode, setMode] = useState('login')
+  const [mode, setMode] = useState(initialMode === 'create' ? 'create' : 'login')
   const [showPreferences, setShowPreferences] = useState(false)
 
   function changeMode(newMode) {
@@ -25,6 +29,7 @@ function AuthPanel() {
     // Returning users go straight into the normal logged-in state.
     // ("Logged in successfully." is announced by the AuthProvider and fades away.)
     setShowPreferences(false)
+    onFinished?.()
   }
 
   async function handleRegister(username, password) {
@@ -37,14 +42,15 @@ function AuthPanel() {
     savePreferences(preferences)
     setShowPreferences(false)
     announce('Preferences saved successfully.')
+    onFinished?.()
   }
 
   // One live region for status notes; the note itself disappears after a few seconds.
-  const noticeRegion = (
+  const noticeRegion = showNotice ? (
     <div className="auth-notice" role="status">
       {notice && <p className="auth-message">{notice}</p>}
     </div>
-  )
+  ) : null
 
   if (loading) {
     return (
