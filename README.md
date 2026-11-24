@@ -369,7 +369,7 @@ The `m1` tag identifies the submitted Milestone 1 version.
 
 The `m2` tag identifies the submitted Milestone 2 version.
 
-The `m3` tag will identify the final graded Milestone 3 version once that milestone is complete.
+The `m3` tag identifies the final graded Milestone 3 version.
 
 ## Future Work
 
