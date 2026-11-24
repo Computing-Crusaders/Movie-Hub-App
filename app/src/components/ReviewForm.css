@@ -1,0 +1,79 @@
+/* AI-assisted - see AI-USAGE.md #8 */
+.review-section {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 0.75rem;
+  color: #f3f4f6;
+  text-align: left;
+}
+
+.review-section h2,
+.review-section p {
+  color: #f3f4f6;
+}
+
+.review-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.review-section .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.review-section label {
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.review-section select,
+.review-section textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: #f3f4f6;
+  background: #121212;
+  border: 1px solid #555;
+  border-radius: 0.5rem;
+}
+
+.review-section textarea {
+  resize: vertical;
+}
+
+.review-section select:focus-visible,
+.review-section textarea:focus-visible {
+  outline: 3px solid #c084fc;
+  outline-offset: 2px;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.review-rating {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.review-text {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.review-section .review-text-empty {
+  color: #9ca3af;
+}
+
+.review-section button {
+  cursor: pointer;
+}
