@@ -108,6 +108,34 @@ describe('AuthPanel', () => {
     expect(JSON.stringify({ ...localStorage })).not.toContain('password123')
   })
 
+  // AI-assisted - see AI-USAGE.md #11
+  it('lets a new user skip the preferences onboarding without saving anything', async () => {
+    authService.register.mockResolvedValue({ id: 43, username: 'skipper' })
+    const onFinished = vi.fn()
+    render(
+      <AuthProvider>
+        <AuthPanel onFinished={onFinished} />
+      </AuthProvider>
+    )
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Create User' }))
+    await userEvent.type(screen.getByLabelText('Username'), 'skipper')
+    await userEvent.type(screen.getByLabelText('Password'), 'password123')
+    await userEvent.type(screen.getByLabelText('Confirm Password'), 'password123')
+    await userEvent.click(screen.getByRole('button', { name: 'Create Account' }))
+
+    expect(await screen.findByText('Welcome to MovieHub, skipper!')).toBeInTheDocument()
+
+    // No genre chosen: skipping must not ask for one.
+    await userEvent.click(screen.getByRole('button', { name: 'Skip for now' }))
+
+    expect(await screen.findByText('Welcome to MovieHub!')).toBeInTheDocument()
+    expect(screen.queryByText('Welcome to MovieHub, skipper!')).not.toBeInTheDocument()
+    expect(screen.queryByText(/select at least one favourite genre/i)).not.toBeInTheDocument()
+    expect(localStorage.getItem('moviehub-preferences:43')).toBeNull()
+    expect(onFinished).toHaveBeenCalledTimes(1)
+  })
+
   it('clears the old "logged out" message when a new login fails', async () => {
     authService.fetchCurrentUser.mockResolvedValue({ id: 7, username: 'alice' })
     authService.login.mockRejectedValue(new Error('Could not reach the server. Is it running?'))

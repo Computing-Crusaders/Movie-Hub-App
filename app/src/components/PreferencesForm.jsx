@@ -12,7 +12,9 @@ const genres = [
   'Animation',
 ]
 
-function PreferencesForm({ username, onSave }) {
+// AI-assisted - see AI-USAGE.md #11
+// `onSkip` lets a new user leave without choosing anything (nothing is saved).
+function PreferencesForm({ username, onSave, onSkip }) {
   const [selectedGenres, setSelectedGenres] = useState([])
   const [minimumRating, setMinimumRating] = useState('Any')
   const [releasePeriod, setReleasePeriod] = useState('Any')
@@ -106,9 +108,21 @@ function PreferencesForm({ username, onSave }) {
           <option value="Older">Older movies</option>
         </select>
 
-        <button type="submit">
-          Save Preferences
-        </button>
+        <div className="preferences-actions">
+          <button type="submit">
+            Save Preferences
+          </button>
+
+          {onSkip && (
+            <button
+              type="button"
+              className="preferences-skip"
+              onClick={onSkip}
+            >
+              Skip for now
+            </button>
+          )}
+        </div>
       </form>
 
       {message && (

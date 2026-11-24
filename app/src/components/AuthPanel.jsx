@@ -45,6 +45,14 @@ function AuthPanel({ initialMode = 'login', onFinished, showNotice = true }) {
     onFinished?.()
   }
 
+  // AI-assisted - see AI-USAGE.md #11
+  // Skipping saves nothing; the user just carries on as a normal logged-in user.
+  function handleSkipPreferences() {
+    setShowPreferences(false)
+    announce('Welcome to MovieHub!')
+    onFinished?.()
+  }
+
   // One live region for status notes; the note itself disappears after a few seconds.
   const noticeRegion = showNotice ? (
     <div className="auth-notice" role="status">
@@ -63,7 +71,13 @@ function AuthPanel({ initialMode = 'login', onFinished, showNotice = true }) {
   }
 
   if (user && showPreferences) {
-    return <PreferencesForm username={user.username} onSave={handleSavePreferences} />
+    return (
+      <PreferencesForm
+        username={user.username}
+        onSave={handleSavePreferences}
+        onSkip={handleSkipPreferences}
+      />
+    )
   }
 
   // Logged in: the username and "Log out" live in the navbar (UserMenu), so only the
