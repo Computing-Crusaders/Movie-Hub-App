@@ -1,0 +1,60 @@
+.review-section {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+  background: #1f2937;
+  color: #f3f4f6;
+  text-align: left;
+}
+
+.review-section h2 {
+  margin-top: 0;
+}
+
+.review-section .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.review-section label {
+  color: #f3f4f6;
+  font-weight: 600;
+}
+
+.review-section select,
+.review-section textarea {
+  font: inherit;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #6b7280;
+  background: #111827;
+  color: #f3f4f6;
+}
+
+.review-section textarea {
+  resize: vertical;
+}
+
+.review-section [aria-invalid='true'] {
+  border-color: #f87171;
+}
+
+.review-section .field-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #d1d5db;
+}
+
+.review-section .field-error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #fca5a5;
+}
+
+.review-section [role='status'] {
+  margin: 0.75rem 0 0;
+  color: #86efac;
+}
