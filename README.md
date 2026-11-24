@@ -112,6 +112,7 @@ Milestone 3 connects MovieHub to a real data source, adds accounts, and deploys 
 It includes:
 
 - Live movie data from TMDB (popular movies and search) with loading, error, and empty states
+- Genre filter and sort options that work together with search
 - React Router routes (`/`, `/movie/:id`, `/watchlist`)
 - Watchlist saved per user in the browser
 - A small Node.js + Express + SQLite backend for accounts (hashed passwords, session tokens)

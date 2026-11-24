@@ -5,12 +5,24 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
-import { getMovieDetails, getPopularMovies, searchMovies } from './services/movieService.js'
+import {
+  discoverMovies,
+  getMovieDetails,
+  getPopularMovies,
+  searchMovies,
+} from './services/movieService.js'
 
 vi.mock('./services/movieService.js', () => ({
   getPopularMovies: vi.fn(),
   searchMovies: vi.fn(),
+  discoverMovies: vi.fn(),
   getMovieDetails: vi.fn(),
+}))
+vi.mock('./services/genreService.js', () => ({
+  getGenres: vi.fn().mockResolvedValue([
+    { id: 878, name: 'Science Fiction' },
+    { id: 18, name: 'Drama' },
+  ]),
 }))
 // The account panel is covered by its own tests and needs the AuthProvider.
 vi.mock('./components/AuthPanel', () => ({ default: () => null }))
@@ -101,5 +113,61 @@ describe('App browse page with TMDB data', () => {
     getPopularMovies.mockResolvedValue([])
     renderApp('/nope')
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+  })
+})
+
+// AI-assisted - see AI-USAGE.md #7
+describe('App genre filter and sort', () => {
+  it('browses by genre through TMDB discover', async () => {
+    getPopularMovies.mockResolvedValue([dune])
+    discoverMovies.mockResolvedValue([{ ...dune, id: 2, title: 'Arrival' }])
+    renderApp()
+    await screen.findByRole('link', { name: 'Dune' })
+
+    await userEvent.selectOptions(await screen.findByLabelText('Genre'), 'Science Fiction')
+
+    expect(await screen.findByRole('link', { name: 'Arrival' })).toBeInTheDocument()
+    expect(discoverMovies.mock.calls.at(-1)[0]).toMatchObject({ genreId: '878', sort: 'default' })
+    expect(screen.getByRole('heading', { name: 'Science Fiction Movies' })).toBeInTheDocument()
+  })
+
+  it('browses by sort order through TMDB discover', async () => {
+    getPopularMovies.mockResolvedValue([dune])
+    discoverMovies.mockResolvedValue([{ ...dune, id: 3, title: 'Parasite' }])
+    renderApp()
+    await screen.findByRole('link', { name: 'Dune' })
+
+    await userEvent.selectOptions(screen.getByLabelText('Sort by'), 'Highest rated')
+
+    expect(await screen.findByRole('link', { name: 'Parasite' })).toBeInTheDocument()
+    expect(discoverMovies.mock.calls.at(-1)[0]).toMatchObject({ genreId: '', sort: 'rating' })
+  })
+
+  it('passes the genre and sort to search, so all three work together', async () => {
+    getPopularMovies.mockResolvedValue([dune])
+    searchMovies.mockResolvedValue([dune])
+    renderApp()
+    await screen.findByRole('link', { name: 'Dune' })
+
+    await userEvent.selectOptions(await screen.findByLabelText('Genre'), 'Science Fiction')
+    await userEvent.selectOptions(screen.getByLabelText('Sort by'), 'Title A-Z')
+    await userEvent.type(screen.getByRole('searchbox'), 'dune')
+
+    await waitFor(() => expect(searchMovies).toHaveBeenCalled())
+    expect(searchMovies.mock.calls.at(-1)[0]).toBe('dune')
+    expect(searchMovies.mock.calls.at(-1)[1]).toMatchObject({ genreId: '878', sort: 'title' })
+  })
+
+  it('offers a way back when a genre has no results', async () => {
+    getPopularMovies.mockResolvedValue([dune])
+    discoverMovies.mockResolvedValue([])
+    renderApp()
+    await screen.findByRole('link', { name: 'Dune' })
+
+    await userEvent.selectOptions(await screen.findByLabelText('Genre'), 'Drama')
+    await userEvent.click(await screen.findByRole('button', { name: 'Show all genres' }))
+
+    expect(await screen.findByRole('link', { name: 'Dune' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Genre')).toHaveValue('')
   })
 })

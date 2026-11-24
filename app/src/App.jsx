@@ -4,12 +4,15 @@ import { useState } from 'react'
 import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import SearchBar from './components/SearchBar'
+import FilterBar from './components/FilterBar'
 import MovieGrid from './components/MovieGrid'
 import MovieDetailPage from './components/MovieDetailPage'
 import Watchlist from './components/Watchlist'
 import LoginPage from './components/LoginPage'
 import TmdbAttribution from './components/TmdbAttribution'
 import { useMovies } from './hooks/useMovies'
+import { useGenres } from './hooks/useGenres'
+import { DEFAULT_SORT } from './services/sortOptions.js'
 import './App.css'
 import Hero from './components/Hero'
 
@@ -20,11 +23,17 @@ function App() {
   const [savedMovies, setSavedMovies] = useWatchlist(user?.id, loading)
  
   const [searchQuery, setSearchQuery] = useState('')
+  // AI-assisted - see AI-USAGE.md #7
+  const [genreId, setGenreId] = useState('')
+  const [sort, setSort] = useState(DEFAULT_SORT)
+  const genres = useGenres()
+  const genreName = genres.find((genre) => String(genre.id) === genreId)?.name
+  const filtersActive = Boolean(genreId) || sort !== DEFAULT_SORT
 
   // AI-assisted - see AI-USAGE.md #2
   // Movies now come from TMDB (popular, or search results for the current query).
   const trimmedQuery = searchQuery.trim()
-  const { movies, status, error, retry } = useMovies(searchQuery)
+  const { movies, status, error, retry } = useMovies(searchQuery, { genreId, sort })
 
   function addMovie(movie) {
     setSavedMovies((current) =>
@@ -53,14 +62,30 @@ function App() {
         onSearchChange={setSearchQuery}
       />
 
+      <FilterBar
+        genres={genres}
+        genreId={genreId}
+        sort={sort}
+        onGenreChange={setGenreId}
+        onSortChange={setSort}
+      />
+
       <section className="movie-section">
-        <h2>{trimmedQuery ? 'Search Results' : 'Popular Movies'}</h2>
+        <h2>
+          {trimmedQuery
+            ? 'Search Results'
+            : genreName
+              ? `${genreName} Movies`
+              : filtersActive
+                ? 'Movies'
+                : 'Popular Movies'}
+        </h2>
 
         <p className="search-status" aria-live="polite">
           {trimmedQuery && status === 'success' &&
             `${movies.length} ${
               movies.length === 1 ? 'movie' : 'movies'
-            } found for "${trimmedQuery}"`}
+            } found for "${trimmedQuery}"${genreName ? ` in ${genreName}` : ''}`}
         </p>
 
         {status === 'loading' && (
@@ -80,12 +105,17 @@ function App() {
           <div className="empty-state">
             <p>
               {trimmedQuery
-                ? `No movies match "${trimmedQuery}".`
+                ? `No movies match "${trimmedQuery}"${genreName ? ` in ${genreName}` : ''}.`
                 : 'No movies to show right now.'}
             </p>
             {trimmedQuery && (
               <button type="button" onClick={() => setSearchQuery('')}>
                 Clear search
+              </button>
+            )}
+            {genreId && (
+              <button type="button" onClick={() => setGenreId('')}>
+                Show all genres
               </button>
             )}
           </div>

@@ -1,16 +1,21 @@
 // AI-assisted - see AI-USAGE.md #2
 import { useCallback, useEffect, useState } from 'react'
-import { getPopularMovies, searchMovies } from '../services/movieService.js'
+import { DEFAULT_SORT } from '../services/sortOptions.js'
+import { discoverMovies, getPopularMovies, searchMovies } from '../services/movieService.js'
 
 export const SEARCH_DEBOUNCE_MS = 300
 
-// Loads popular movies (empty query) or TMDB search results (non-empty query).
+// Loads popular movies (empty query), TMDB discover results (genre or sort chosen, no query)
+// or TMDB search results (non-empty query, filtered and sorted in the browser).
 // - Typing is debounced so TMDB is not called on every keystroke.
 // - Every request gets an AbortController; changing the query aborts the stale request,
 //   and a late response from an aborted request is ignored.
 // Returns { movies, status: 'loading' | 'success' | 'error', error, retry }.
 // `movies` keeps the last loaded list while a new one loads (useful for the detail view).
-export function useMovies(query, { debounceMs = SEARCH_DEBOUNCE_MS } = {}) {
+export function useMovies(
+  query,
+  { genreId = '', sort = DEFAULT_SORT, debounceMs = SEARCH_DEBOUNCE_MS } = {},
+) {
   const trimmed = query.trim()
   const [debounced, setDebounced] = useState(trimmed)
   const [attempt, setAttempt] = useState(0)
@@ -22,14 +27,15 @@ export function useMovies(query, { debounceMs = SEARCH_DEBOUNCE_MS } = {}) {
     return () => clearTimeout(timer)
   }, [trimmed, debounced, debounceMs])
 
-  const key = `${attempt}:${debounced}`
+  const key = `${attempt}:${debounced}:${genreId}:${sort}`
 
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-    const request = debounced
-      ? searchMovies(debounced, { signal })
-      : getPopularMovies({ signal })
+    let request
+    if (debounced) request = searchMovies(debounced, { signal, genreId, sort })
+    else if (genreId || sort !== DEFAULT_SORT) request = discoverMovies({ genreId, sort, signal })
+    else request = getPopularMovies({ signal })
 
     request
       .then((movies) => {
@@ -42,7 +48,7 @@ export function useMovies(query, { debounceMs = SEARCH_DEBOUNCE_MS } = {}) {
       })
 
     return () => controller.abort()
-  }, [key, debounced])
+  }, [key, debounced, genreId, sort])
 
   const retry = useCallback(() => setAttempt((current) => current + 1), [])
 
