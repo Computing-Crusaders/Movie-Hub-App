@@ -366,3 +366,23 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - Listed README lines that were out of date (Live Demo placement, Milestone 3 section, Milestone Tags table, review wording, Future Work).
 
 **Result:** The frontend is live at https://moviehub-csci3230u.netlify.app, and the README documents it.
+
+### #10 - M3 Fixes and tests for Swhaib's review feature (#135, issue #115)
+
+- **Date:** 2026-11-24
+- **Member:** David Zajac (fixes on top of Swhaib's commit in PR #135; his code and authorship are unchanged except where listed below)
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/src/utils/reviewValidation.js` (added `RATING_MIN`), `app/src/hooks/useReviews.js` (safe loading, no setState in an effect), `app/src/components/ReviewForm.jsx` (removed an unused import), `app/src/components/ReviewForm.css` (new), `app/src/components/SavedReview.jsx` and `.css` (small accessibility and color changes), `app/src/components/MovieDetail.jsx` (passes the saved review through), `app/src/components/MovieDetailPage.test.jsx` (mocks `useAuth`), and new tests `reviewValidation.test.js`, `useReviews.test.jsx`, `SavedReview.test.jsx`, `ReviewForm.test.jsx`
+
+**My Work:**
+- Ran Swhaib's branch locally: `npm run build` failed (missing `ReviewForm.css`), `npm run lint` had 4 errors, and 7 `MovieDetailPage` tests plus `App.test.jsx` failed.
+- Checked in the browser that saving, updating, refreshing and separating guest and logged-in reviews work after the fixes.
+
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I pasted Swhaib's PR diff and my `npm run lint`, `npm test` and `npm run build` output and asked what was wrong and how to fix it without changing his design.
+
+**AI Assistance:**
+- Identified each failure from the output and wrote the fixes: defined `RATING_MIN`, removed the unused `RATING_MAX` import, added the missing stylesheet, made `useReviews` reload when the user changes during render instead of in an effect and ignore corrupted storage, connected `MovieDetail` to `SavedReview` and `ReviewForm`, and mocked `useAuth` in the page tests.
+- Wrote the four new test files.
+
+**Result:** `npm run lint` and `npm run build` succeed and `npm test` passes, including the new tests.
