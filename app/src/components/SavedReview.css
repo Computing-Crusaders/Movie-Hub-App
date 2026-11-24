@@ -1,0 +1,20 @@
+.saved-review {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+}
+
+.saved-review h2 {
+  margin-top: 0;
+}
+
+.saved-review-rating {
+  font-weight: 600;
+}
+
+.saved-review-text {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere; 
+}
