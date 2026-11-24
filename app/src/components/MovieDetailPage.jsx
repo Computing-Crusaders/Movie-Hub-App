@@ -1,11 +1,15 @@
-// AI-assisted - see AI-USAGE.md #3
+// AI-assisted - see AI-USAGE.md #3, #6
 import { Link, useParams } from 'react-router-dom'
 import MovieDetail from './MovieDetail'
+import { useAuth } from '../hooks/useAuth'
 import { useMovieById } from '../hooks/useMovieById'
+import { useReviews } from '../hooks/useReviews'
 
 function MovieDetailPage({ onAdd, onRemove, isSaved }) {
   const { id } = useParams()
   const { status, movie, error, retry } = useMovieById(id)
+  const { user, loading: authLoading } = useAuth()
+  const [reviews, saveReview] = useReviews(user?.id)
 
   if (status === 'loading') {
     return <p className="empty-state" role="status">Loading movie...</p>
@@ -26,10 +30,14 @@ function MovieDetailPage({ onAdd, onRemove, isSaved }) {
 
   return (
     <MovieDetail
+      key={`${user?.id ?? 'guest'}-${movie.id}`}
       movie={movie}
       onAdd={onAdd}
       onRemove={onRemove}
       isSaved={isSaved(movie.id)}
+      savedReview={reviews[movie.id] ?? null}
+      onSaveReview={saveReview}
+      reviewsLoading={authLoading}
     />
   )
 }

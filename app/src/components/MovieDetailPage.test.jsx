@@ -9,6 +9,8 @@ import { getMovieDetails } from '../services/movieService.js'
 vi.mock('../services/movieService.js', () => ({ getMovieDetails: vi.fn() }))
 // The review form is Swhaib's slice and has its own tests
 vi.mock('./ReviewForm', () => ({ default: () => null }))
+// Logged out, auth finished loading (the page reads the user to pick whose reviews to show)
+vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ user: null, loading: false }) }))
 
 const longOverview =
   'A depressed man suffering from insomnia meets a strange soap salesman and soon finds himself ' +
@@ -42,6 +44,7 @@ function renderAt(path, props = {}) {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  localStorage.clear()
 })
 
 describe('MovieDetailPage', () => {

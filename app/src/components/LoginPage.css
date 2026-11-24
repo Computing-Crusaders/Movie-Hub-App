@@ -1,0 +1,26 @@
+/* AI-assisted - see AI-USAGE.md #9 */
+.login-page {
+  max-width: 40rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  text-align: left;
+}
+
+.login-page h1 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.login-page .auth-panel {
+  padding: 1rem 1.25rem;
+  border: 1px solid #333;
+  border-radius: 0.75rem;
+  background: #1c1c1c;
+  color: #f3f4f6;
+}
+
+.login-page-guest {
+  margin-top: 1rem;
+  text-align: center;
+}

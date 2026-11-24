@@ -8,6 +8,7 @@ import FilterBar from './components/FilterBar'
 import MovieGrid from './components/MovieGrid'
 import MovieDetailPage from './components/MovieDetailPage'
 import Watchlist from './components/Watchlist'
+import LoginPage from './components/LoginPage'
 import TmdbAttribution from './components/TmdbAttribution'
 import { useMovies } from './hooks/useMovies'
 import { useGenres } from './hooks/useGenres'
@@ -149,6 +150,7 @@ function App() {
                     }
                     />
 
+          <Route path="/login" element={<LoginPage />} />
           <Route
             path="/movie/:id"
             element={

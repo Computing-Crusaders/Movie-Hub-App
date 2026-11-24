@@ -27,6 +27,7 @@ vi.mock('./services/genreService.js', () => ({
 // The account panel is covered by its own tests and needs the AuthProvider.
 vi.mock('./components/AuthPanel', () => ({ default: () => null }))
 vi.mock('./components/UserMenu', () => ({ default: () => null }))
+vi.mock('./components/AuthNotice', () => ({ default: () => null }))
 
 const dune = {
   id: 1,
