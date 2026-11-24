@@ -456,3 +456,23 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - Wrote the four new test files.
 
 **Result:** `npm run lint` and `npm run build` succeed and `npm test` passes, including the new tests.
+
+### #11 - M3 "Skip for now" button on the preferences onboarding
+
+- **Date:** 2026-11-24
+- **Member:** David Zajac
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/src/components/PreferencesForm.jsx`, `app/src/components/PreferencesForm.css`, `app/src/components/AuthPanel.jsx`, and test `app/src/components/AuthPanel.test.jsx`
+
+**My Work:**
+- Noticed that the preferences form shown after creating an account forces a genre choice, which a new user may not want to do, and asked for a small "Skip for now" button.
+- Ran the tests, lint and build, and checked in the browser that skipping works and saves nothing.
+
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I asked for just a small skip button on the preferences form for people who do not want to fill it out.
+
+**AI Assistance:**
+- Added an optional `onSkip` prop and a "Skip for now" button to `PreferencesForm`, and a small `handleSkipPreferences` in `AuthPanel` that closes the form, shows a short "Welcome to MovieHub!" note and saves no preferences.
+- Wrote a test that creates an account, skips, and checks that nothing is saved and no genre is demanded.
+
+**Result:** `npm test` (172 tests), `npm run lint` and `npm run build` succeed.
