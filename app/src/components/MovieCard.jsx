@@ -1,7 +1,7 @@
 // AI-assisted - see AI-USAGE.md #3
 import { Link } from "react-router-dom";
 
-function MovieCard({ movie, isSaved, onAddToWatchlist }) {
+function MovieCard({ movie, isSaved, onAddToWatchlist, onPreview }) {
   const buttonLabel = isSaved
     ? `${movie.title} is in your watchlist`
     : `Add ${movie.title} to watchlist`;
@@ -9,7 +9,20 @@ function MovieCard({ movie, isSaved, onAddToWatchlist }) {
   return (
     <article className="movie-card">
       <div className="movie-card-poster">
-        <img src={movie.poster} alt={`Poster for ${movie.title}`} />
+        {onPreview ? (
+          // AI-assisted - see AI-USAGE.md #8
+          <button
+            type="button"
+            className="movie-card-poster-button"
+            onClick={() => onPreview(movie)}
+            aria-label={`Quick view: ${movie.title}`}
+            aria-haspopup="dialog"
+          >
+            <img src={movie.poster} alt="" />
+          </button>
+        ) : (
+          <img src={movie.poster} alt={`Poster for ${movie.title}`} />
+        )}
 
         {onAddToWatchlist && (
           <button

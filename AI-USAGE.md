@@ -367,6 +367,28 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 
 **Result:** The frontend is live at https://moviehub-csci3230u.netlify.app, and the README documents it.
 
+### #8 - M3 Blurred quick-view popup (UI polish #118)
+
+- **Date:** 2026-11-24
+- **Member:** David Zajac
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/src/components/QuickView.jsx`, `app/src/components/QuickView.css`, `app/src/components/MovieCard.jsx`, `app/src/components/MovieGrid.jsx`, `app/src/App.css` (appended block), and test `QuickView.test.jsx`
+
+**My Work:**
+- Went through the TA feedback and the board and listed what was still missing on the browse page, then chose the behavior: open a blurred quick-view with a "View more info" button when a poster is clicked.
+- Told the group and Mariam, who owns the card files I touched, before opening the PR.
+- Ran the tests, lint and build, and checked the popup in the browser.
+
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I described the blurred popup the TA asked for, with a "view more info" button, and asked Claude to build it and send the changed files.
+
+**AI Assistance:**
+- Added a `QuickView` dialog (blurred, dimmed background; title, year, rating, genres, short overview; "View more info", "Add to watchlist" and "Close"). It closes with Escape, the Close button or a click outside, keeps keyboard focus inside while open, and returns focus to the poster afterwards.
+- `MovieCard` poster is now a button that opens the quick-view, and `MovieGrid` holds which movie is open.
+- Wrote tests for the quick-view (content, closing, focus, watchlist button).
+
+**Result:** Clicking a poster opens the quick-view. `npm test`, `npm run lint` and `npm run build` succeed.
+
 ### #10 - M3 Fixes and tests for Swhaib's review feature (#135, issue #115)
 
 - **Date:** 2026-11-24
