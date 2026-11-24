@@ -366,3 +366,27 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - Listed README lines that were out of date (Live Demo placement, Milestone 3 section, Milestone Tags table, review wording, Future Work).
 
 **Result:** The frontend is live at https://moviehub-csci3230u.netlify.app, and the README documents it.
+
+### #8 - M3 Saved-review display and quick-view popup (UI polish #118)
+
+- **Date:** 2026-11-24
+- **Member:** David Zajac
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/src/components/ReviewForm.jsx`, `app/src/components/ReviewForm.css`, `app/src/components/QuickView.jsx`, `app/src/components/QuickView.css`, `app/src/components/MovieCard.jsx`, `app/src/components/MovieGrid.jsx`, `app/src/App.css` (appended block), and tests `ReviewForm.test.jsx`, `QuickView.test.jsx`
+
+**My Work:**
+- Went through the TA feedback and the board and listed what was still missing on the detail and watchlist pages, then chose the behavior: show a saved review as text with an Edit button, and open a blurred quick-view with a "View more info" button when a poster is clicked.
+- Told the group and the owners of the files I touched (Swhaib: review form, Mariam: cards) before opening the PR.
+- Ran the tests, lint and build, and checked both features in the browser.
+
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I asked whether the review should show as plain text after saving instead of staying in the form, and described the blurred popup the TA asked for with a "view more info" button.
+- (Summarized; exact wording not kept) I asked Claude to build both and send the changed files.
+
+**AI Assistance:**
+- `ReviewForm` now shows a saved rating and review as text with an "Edit review" button, and a Cancel button while editing. The saved data format is unchanged, so earlier reviews still load. Added styling for the review box.
+- Added a `QuickView` dialog (blurred, dimmed background; title, year, rating, genres, short overview; "View more info", "Add to watchlist" and "Close"). It closes with Escape, the Close button or a click outside, keeps keyboard focus inside while open, and returns focus to the poster afterwards.
+- `MovieCard` poster is now a button that opens the quick-view, and `MovieGrid` holds which movie is open.
+- Wrote tests for the review form (save, edit, cancel, per-movie storage) and the quick-view (content, closing, focus, watchlist button).
+
+**Result:** Clicking a poster opens the quick-view, and a saved review shows as text with an Edit button. `npm test` passes (149 tests with #131 not included in this branch: counts may differ), and `npm run lint` and `npm run build` succeed.
