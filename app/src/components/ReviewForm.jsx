@@ -1,7 +1,6 @@
 // AI-assisted
 import { useRef, useState } from 'react'
 import {
-  RATING_MAX,
   REVIEW_MAX_LENGTH,
   validateReview,
 } from '../utils/reviewValidation'
