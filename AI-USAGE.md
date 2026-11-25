@@ -476,3 +476,23 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - Wrote a test that creates an account, skips, and checks that nothing is saved and no genre is demanded.
 
 **Result:** `npm test` (172 tests), `npm run lint` and `npm run build` succeed.
+
+### #12 - Review Feature
+
+- **Date:** 2026-11-25
+- **Member:** Swhaib Sudaad
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat
+- **Files:** reviewValidation.js, useReviews.js, ReviewForm.jsx, SavedReview.jsx, SavedReview.css
+
+**My Work:**
+- Integrated rating and review persistence using localStorage with a new useReviews hook.
+- Added validation in reviewValidation.js and rebuilt ReviewForm.jsx with accessible error messages.
+- Connected saved ratings and reviews to individual user accounts, with a guest fallback for logged-out visitors.
+- Displayed the saved review on the movie-detail page with SavedReview.jsx, and let users update it.
+
+**AI Assistance:**
+- Helping with debugging when needed
+- Fixing the code format (indentation, spacing, etc.)
+- Giving situations where the user could break the review system (codes for this was not added)
+  
+**Result:** A working review system
