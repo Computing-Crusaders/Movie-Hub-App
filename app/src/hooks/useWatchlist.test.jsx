@@ -1,5 +1,4 @@
-
-import { act, renderHook } from '@testing-library/react'
+// AI-assisted - see AI-USAGE.md #4import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { useWatchlist } from './useWatchlist'
 

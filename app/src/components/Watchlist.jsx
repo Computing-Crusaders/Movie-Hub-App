@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md
+// AI-assisted - see AI-USAGE.md#13
 
 import { Link } from 'react-router-dom'
 

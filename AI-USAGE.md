@@ -496,3 +496,29 @@ comment: `// AI-assisted - see AI-USAGE.md #<n>`.
 - Giving situations where the user could break the review system (codes for this was not added)
   
 **Result:** A working review system
+### #13 - M3 Watchlist Page Improvements
+
+- **Date:** 2026-11-25
+- **Member:** Krisha Kandoi
+- **Tool / Model:** ChatGPT (GPT-6, Plus plan)
+- **File:** `app/src/components/Watchlist.jsx`
+- **Issue:** #114 - Watchlist
+
+**My Work:**
+- Integrated the updated Watchlist into the existing MovieHub project.
+- Maintained the existing card layout and styling.
+- Added poster display and links to movie detail pages using React Router.
+- Verified that adding, removing, and saving movies after refreshing still work.
+- Tested the feature manually and ran 172 automated tests, lint, and build successfully.
+
+**Prompt (verbatim):**
+"please help me faster because I have to presetn after 1 hr so please"
+
+I also shared my existing Watchlist code and screenshots for step-by-step guidance.
+
+**AI Assistance:**
+- Helped me understand how to display posters and use React Router links.
+- Provided the JSX implementation that I integrated into the project.
+- Guided me through testing, debugging, and checking errors.
+
+**Result:** A working Watchlist with movie poster cards, clickable movie details, and persistent saved movies.
