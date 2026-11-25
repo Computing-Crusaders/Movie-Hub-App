@@ -1,4 +1,4 @@
-
+// AI-assisted - see AI-USAGE.md #4
 import { useEffect, useState } from 'react'
 
 function readWatchlist(key) {
