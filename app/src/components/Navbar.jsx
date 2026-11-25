@@ -1,3 +1,4 @@
+
 import AuthNotice from './AuthNotice'
 import { useAuth } from '../hooks/useAuth'
 import './Navbar.css'
@@ -5,39 +6,36 @@ import UserMenu from './UserMenu'
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 
-function Navbar({ onBrowse }) {
-  // AI-assisted - see AI-USAGE.md #9
+function Navbar() {
   const { user, loading } = useAuth()
-
-  function handleBrowseClick(event) {
-    event.preventDefault()
-    onBrowse()
-  }
 
   return (
     <header className="site-header">
       <nav className="navbar" aria-label="Main navigation">
-        <a href="/" className="brand" onClick={handleBrowseClick}>
+        <Link to="/" className="brand">
           <Logo />
-        </a>
+        </Link>
 
         <div className="navbar-end">
           <ul className="nav-links">
             <li>
-              <a href="/" onClick={handleBrowseClick}>Browse</a>
+              <Link to="/">Browse</Link>
             </li>
             <li>
               <Link to="/watchlist">Watchlist</Link>
-              </li>
-
+            </li>
           </ul>
 
           <UserMenu />
 
           {!loading && !user && (
             <div className="auth-links">
-              <Link to="/login" className="auth-link">Log in</Link>
-              <Link to="/login?mode=create" className="auth-link auth-link-primary">Sign up</Link>
+              <Link to="/login" className="auth-link">
+                Log in
+              </Link>
+              <Link to="/login?mode=create" className="auth-link auth-link-primary">
+                Sign up
+              </Link>
             </div>
           )}
         </div>
