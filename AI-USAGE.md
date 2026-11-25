@@ -522,3 +522,23 @@ I also shared my existing Watchlist code and screenshots for step-by-step guidan
 - Guided me through testing, debugging, and checking errors.
 
 **Result:** A working Watchlist with movie poster cards, clickable movie details, and persistent saved movies.
+
+### #14 - M3 Fix for the watchlist hook test and new Watchlist page tests (issue 114)
+
+- **Date:** 2026-11-25
+- **Member:** David Zajac (on top of Krisha's commits in PR 141; her code and authorship are unchanged)
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/src/hooks/useWatchlist.test.jsx` (one line fixed) and new test `app/src/components/Watchlist.test.jsx`
+
+**My Work:**
+- Ran Krisha's branch before merging: 3 `useWatchlist` tests failed and lint reported 5 errors, because an AI-assisted comment had been joined onto the same line as the `import`, which commented the import out.
+- Asked Claude for the fix and for tests for her new watchlist page, then ran the tests, lint and build and checked the page in the browser.
+
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I pasted the failing test and lint output from Krisha's branch and asked for a fix and for tests for her Watchlist page.
+
+**AI Assistance:**
+- Identified the cause (comment and import on one line) and put the comment on its own line above the import.
+- Wrote 7 tests for the Watchlist page: poster, year and rating; links to the detail page; the Remove button; one Remove button per movie; a movie with no poster, year or rating; entries without an id; and the empty state.
+
+**Result:** `npm test`, `npm run lint` and `npm run build` succeed.
