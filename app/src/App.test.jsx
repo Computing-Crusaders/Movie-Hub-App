@@ -109,6 +109,20 @@ describe('App browse page with TMDB data', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Dune' })).toBeInTheDocument()
   })
 
+  // AI-assisted - see AI-USAGE.md #15
+  it('opens the stats page at /stats and charts the saved movies', async () => {
+    // The page is lazy loaded, and Recharts can take a few seconds to load on a busy machine.
+    await import('./components/StatsPage.jsx')
+    getPopularMovies.mockResolvedValue([])
+    localStorage.setItem('moviehub-watchlist', JSON.stringify([dune]))
+    const { container } = renderApp('/stats')
+    expect(
+      await screen.findByRole('heading', { name: 'My Stats' }, { timeout: 10000 }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Saved movies by genre' })).toBeInTheDocument()
+    expect(container.querySelectorAll('.recharts-bar-rectangle')).toHaveLength(1)
+  }, 20000)
+
   it('shows a not found page for unknown routes', () => {
     getPopularMovies.mockResolvedValue([])
     renderApp('/nope')

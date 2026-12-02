@@ -1,6 +1,6 @@
 import { useAuth } from './hooks/useAuth'
 import { useWatchlist } from './hooks/useWatchlist'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import SearchBar from './components/SearchBar'
@@ -15,6 +15,10 @@ import { useGenres } from './hooks/useGenres'
 import { DEFAULT_SORT } from './services/sortOptions.js'
 import './App.css'
 import Hero from './components/Hero'
+
+// AI-assisted - see AI-USAGE.md #15
+// The stats page pulls in Recharts, so it loads on demand instead of with the main bundle.
+const StatsPage = lazy(() => import('./components/StatsPage'))
 
 function App() {
   const navigate = useNavigate()
@@ -149,6 +153,17 @@ function App() {
                   />
                     }
                     />
+
+          <Route
+            path="/stats"
+            element={
+              <Suspense
+                fallback={<p className="empty-state" role="status">Loading stats...</p>}
+              >
+                <StatsPage movies={savedMovies} />
+              </Suspense>
+            }
+          />
 
           <Route path="/login" element={<LoginPage />} />
           <Route

@@ -29,6 +29,9 @@ function Navbar({ onBrowse }) {
             <li>
               <Link to="/watchlist">Watchlist</Link>
               </li>
+            <li>
+              <Link to="/stats">Stats</Link>
+            </li>
 
           </ul>
 
