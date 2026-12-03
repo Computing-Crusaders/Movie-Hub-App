@@ -542,3 +542,28 @@ I also shared my existing Watchlist code and screenshots for step-by-step guidan
 - Wrote 7 tests for the Watchlist page: poster, year and rating; links to the detail page; the Remove button; one Remove button per movie; a movie with no poster, year or rating; entries without an id; and the empty state.
 
 **Result:** `npm test`, `npm run lint` and `npm run build` succeed.
+
+### #15 - M4 Recharts "My stats" page: setup, helpers, genre chart (issue: M4 Recharts)
+
+- **Date:** 2026-12-02
+- **Member:** David Zajac
+- **Tool:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), used through the regular claude.ai free chat (free model only)
+- **Files:** `app/package.json` and `app/package-lock.json` (added `recharts`); `app/src/utils/stats.js` and `stats.test.js`; `app/src/components/StatsPage.jsx`, `StatsPage.css`, `StatsPage.test.jsx`, `GenreChart.jsx`, `GenreChart.test.jsx`; placeholder components `DecadeChart.jsx`, `RatingsChart.jsx`, `SummaryTiles.jsx`; `/stats` route (lazy loaded) in `App.jsx` and `App.test.jsx`; "Stats" link in `Navbar.jsx`, `Navbar.test.jsx` and `Navbar.css`; research note `docs/m4/david.md`
+
+**My Work:**
+- Chose the M4 concept with the group. I asked Claude to compare candidate concepts against the lecture slides so we did not pick something already taught (this ruled out Zustand), and checked with the TA that overlap with another group is fine as long as we do not copy.
+- Planned the split of the page into one file per teammate so the group's PRs do not conflict.
+- Ran the tests, lint and build, and opened the page in the browser at desktop and phone width.
+
+**Prompts (verbatim unless marked as summarized):**
+- (Summarized; exact wording not kept) I shared the M4 requirements and the lecture slides and asked which concept would be best and not already taught.
+- (Summarized; exact wording not kept) I asked for the setup PR for the Recharts plan: install, `/stats` route, helper functions, and a genre chart.
+
+**AI Assistance:**
+- Compared candidate concepts (Recharts, i18n, Framer Motion) against the slides.
+- Wrote the first version of the stats helper functions and their tests, the page and genre chart, the placeholder components, the lazy-loaded route, the nav link and the tests.
+- Found that mocking `ResizeObserver` makes Recharts charts disappear in jsdom and that `initialDimension` alone is enough.
+- Fixed low-contrast headings and a navbar that overflowed on phones after the third link was added.
+- Pulled sources and drafted the research note, which I read and edited.
+
+**Result:** `npm test`, `npm run lint` and `npm run build` succeed. `/stats` shows a genre bar chart of the saved movies, with the other charts as placeholders for the rest of the group.

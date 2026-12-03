@@ -39,3 +39,11 @@ describe('Navbar login buttons', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Logged out.')
   })
 })
+
+// AI-assisted - see AI-USAGE.md #15
+describe('Navbar stats link', () => {
+  it('links to the stats page', () => {
+    renderNavbar({ user: null, loading: false })
+    expect(screen.getByRole('link', { name: 'Stats' })).toHaveAttribute('href', '/stats')
+  })
+})
