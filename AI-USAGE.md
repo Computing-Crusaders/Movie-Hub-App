@@ -567,3 +567,45 @@ I also shared my existing Watchlist code and screenshots for step-by-step guidan
 - Pulled sources and drafted the research note, which I read and edited.
 
 **Result:** `npm test`, `npm run lint` and `npm run build` succeed. `/stats` shows a genre bar chart of the saved movies, with the other charts as placeholders for the rest of the group.
+
+### #16 - M4 Watchlist by Release Decade (Issue#144)
+
+- **Date:** 2026-12-09 to 2026-12-13
+- **Member:** Krisha Kandoi
+- **Tool / Model:** ChatGPT (GPT-6.2, Plus plan)
+- **Files:**
+  - `app/src/components/DecadeChart.jsx`
+  - `app/src/components/DecadeChart.test.jsx`
+  - `docs/m4/krisha.md`
+
+**My Work:**
+- Reviewed the assigned task and existing project structure.
+- Created a separate branch for my M4 contribution.
+- Reviewed the existing GenreChart component and decadeCounts function.
+- Integrated the DecadeChart into the MovieHub application.
+- Resolved local dependency and application setup issues.
+- Checked the bar chart and average rating line using saved movies.
+- Ran both required automated tests and verified the results.
+- Reviewed and prepared my individual research documentation.
+
+**Prompts (summarized):**
+- Help me understand my assigned tasks and provide step-by-step guidance.
+- Why is the application showing the previous project instead of the new one?
+- Help me understand the DecadeChart implementation.
+- How can I resolve the Recharts installation error?
+- What should I include in my individual research file?
+- Explain Recharts and its components in simple words.
+- Help me prepare the AI usage documentation.
+
+**AI Assistance:**
+- Provided step-by-step guidance throughout the task.
+- Helped explain Recharts and its chart components.
+- Provided component and test code that I integrated and tested locally.
+- Assisted with understanding and resolving dependency errors.
+- Helped explain the testing process.
+- Assisted with understanding and preparing the research documentation.
+
+**Result:**
+The DecadeChart displays saved movies grouped by release decade
+along with their average TMDB ratings. Both required automated
+tests passed, and the chart was verified on the /stats page.
