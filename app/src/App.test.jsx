@@ -3,7 +3,7 @@ import { AuthContext } from './context/authContext.js'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 import {
   discoverMovies,
@@ -58,6 +58,12 @@ function renderApp(path = '/') {
 }
 
 
+// The stats page is lazy loaded (it carries Recharts). Load it once up front so the
+// /stats test does not have to wait for the chunk on a slow machine.
+beforeAll(async () => {
+  await import('./components/StatsPage.jsx')
+}, 60000)
+
 beforeEach(() => {
   vi.clearAllMocks()
   getMovieDetails.mockResolvedValue({ ...dune, runtime: 155 })
@@ -111,16 +117,15 @@ describe('App browse page with TMDB data', () => {
 
   // AI-assisted - see AI-USAGE.md #15
   it('opens the stats page at /stats and charts the saved movies', async () => {
-    // The page is lazy loaded, and Recharts can take a few seconds to load on a busy machine.
-    await import('./components/StatsPage.jsx')
     getPopularMovies.mockResolvedValue([])
     localStorage.setItem('moviehub-watchlist', JSON.stringify([dune]))
-    const { container } = renderApp('/stats')
+    renderApp('/stats')
     expect(
       await screen.findByRole('heading', { name: 'My Stats' }, { timeout: 10000 }),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Saved movies by genre' })).toBeInTheDocument()
-    expect(container.querySelectorAll('.recharts-bar-rectangle')).toHaveLength(1)
+    const genreCard = screen.getByRole('region', { name: 'Saved movies by genre' })
+    expect(genreCard.querySelectorAll('.recharts-bar-rectangle')).toHaveLength(1)
   }, 20000)
 
   it('shows a not found page for unknown routes', () => {

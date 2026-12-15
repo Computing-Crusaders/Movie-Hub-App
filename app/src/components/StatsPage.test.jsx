@@ -28,9 +28,13 @@ describe('StatsPage', () => {
   })
 
   it('charts the saved movies it is given', () => {
-    const { container } = renderStats()
+    renderStats()
     // Science Fiction, Crime and Drama
-    expect(container.querySelectorAll('.recharts-bar-rectangle')).toHaveLength(3)
+    const genreCard = screen.getByRole('region', { name: 'Saved movies by genre' })
+    expect(genreCard.querySelectorAll('.recharts-bar-rectangle')).toHaveLength(3)
+    // 1990s and 2020s
+    const decadeCard = screen.getByRole('region', { name: 'Saved movies by decade' })
+    expect(decadeCard.querySelectorAll('.recharts-bar-rectangle')).toHaveLength(2)
     expect(screen.queryByText(/No genre data yet/)).not.toBeInTheDocument()
   })
 
