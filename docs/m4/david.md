@@ -58,3 +58,10 @@ My reasoning, beyond what the sources say:
 4. Chart.js docs, "Getting started", https://www.chartjs.org/docs/latest/getting-started/ (canvas element, `new Chart(...)`)
 5. D3, "What is D3?", https://d3js.org/what-is-d3 (low-level toolbox)
 6. D3 docs source for the same page, https://github.com/d3/d3/blob/1faee88552489e5a2219ccdfe1ac5dd7578dcce6/docs/what-is-d3.md (no default presentation; an alternative to doing everything yourself; works with SVG and Canvas)
+
+## My contribution
+- Set up Recharts and the /stats page: route, navigation link, lazy loading so Recharts only loads on that page.
+- Wrote the data helpers in stats.js (genreCounts, decadeCounts, ratingCounts, summarize) with unit tests.
+- Built StatsPage and the genre chart with tests, and left tested placeholders for each teammate's chart.
+- Reviewed and merged teammates' work, fixed the integration tests so each chart is counted separately, and hid the screen-reader table visually.
+- Deployed to Netlify, prepared the demo data, and made the presentation slides.
