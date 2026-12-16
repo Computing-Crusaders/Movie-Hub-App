@@ -10,6 +10,10 @@ https://moviehub-csci3230u.netlify.app
 
 The live site is the frontend only. Browsing, searching, movie details and the watchlist work. Accounts need the backend server, which runs locally (see Quick Start), so the login panel shows an "accounts unavailable" message online.
 
+## Milestone 4 Short Video
+
+https://drive.google.com/file/d/1dVfxZ0KoJhIGVDu-OlU4pAhlgHHjBHRh/view?usp=sharing
+
 ## Team
 
 - David Zajac
