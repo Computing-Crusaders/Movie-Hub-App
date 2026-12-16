@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #17
+// AI-assisted - see AI-USAGE.md #18
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import SummaryTiles from './SummaryTiles'

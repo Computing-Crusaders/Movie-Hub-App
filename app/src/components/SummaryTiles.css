@@ -1,4 +1,4 @@
-/* AI-assisted - see AI-USAGE.md #17 */
+/* AI-assisted - see AI-USAGE.md #18 */
 .summary-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

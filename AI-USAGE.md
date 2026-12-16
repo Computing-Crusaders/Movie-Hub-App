@@ -610,18 +610,21 @@ The DecadeChart displays saved movies grouped by release decade
 along with their average TMDB ratings. Both required automated
 tests passed, and the chart was verified on the /stats page.
 
-### #17 - M4 summary tiles on the My Stats page
+### #18 - M4 summary tiles on the My Stats page
 - **Date:** 2026-12-16
 - **Member:** Mariyam Sohail
-- **Tool / model:** Claude (`free'), used through the Claude app
+- **Tool / model:** Claude (`free`), used through the Claude app
 - **Files:**
-  - New: `app/src/components/SummaryTiles.css`, `app/src/components/SummaryTiles.test.jsx`
+  - New: `app/src/components/SummaryTiles.css`, `app/src/components/SummaryTiles.test.jsx`,
+    `docs/m4/mariyam.md`
   - Edited: `app/src/components/SummaryTiles.jsx` (replaced the placeholder)
-  `DecadeChart.jsx`, and `src/utils/stats.js`). Other messages were screenshots and short
-  questions.
+- **Prompt (verbatim):** "Ok so let's do it now" (after sharing `App.jsx`, `StatsPage.jsx`,
+  `DecadeChart.jsx`, and `src/utils/stats.js`), and "do it for me" (for the AI-USAGE fix and
+  `docs/m4/mariyam.md`). Other messages were screenshots and short questions.
 - **What it produced & what I changed:** The assistant read the existing `StatsPage` and the
   `summarize()` helper in `utils/stats.js` (already written), and built the `SummaryTiles`
   component to display its four numbers: saved movies, reviews written, average review, and
-  top genre. "None yet" shows when there is no data. I added the files, ran `npm install`
-  (Recharts was missing locally), and checked `/stats` in the browser with no data and with
-  saved movies. `npm test` passes. I did not rewrite the generated code by hand.
+  top genre. "None yet" shows when there is no data. It also drafted my research note, which
+  I read before committing. I added the files, ran `npm install` (Recharts was missing
+  locally), and checked `/stats` in the browser with no data and with saved movies.
+  `npm test` passes (210 tests).

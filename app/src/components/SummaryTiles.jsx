@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #17
+// AI-assisted - see AI-USAGE.md #18
 import { summarize } from '../utils/stats'
 import './SummaryTiles.css'
 
